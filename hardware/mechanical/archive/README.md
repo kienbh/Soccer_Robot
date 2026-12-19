@@ -1,13 +1,12 @@
 # Archive: team print sets
 
 The files the team actually printed and laser-cut, kept as they were (file names are Vietnamese
-without accents; `xN` = quantity). Use the cleaned-up sets in [`../omni/`](../omni/) for new builds.
+without accents; `xN` = quantity). For new builds use [`../omni/`](../omni/) (Version 1, recommended) or [`../v2/`](../v2/) (Version 2).
 
 | Folder | What it is |
 |---|---|
 | `2024-09/` | first full set, matches the omni assembly (Robot Frame Assembly 3) |
 | `2025-03/` | revised shells and mounts, same layout |
-| `2026-ver2/` | later revision, not yet in any STEP assembly (no kicker or dribbler motor clamp) |
 
 | Vietnamese | English |
 |---|---|

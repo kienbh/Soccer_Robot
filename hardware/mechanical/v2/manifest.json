@@ -1,0 +1,122 @@
+[
+ {
+  "file": "V2-shell-tier-1-a",
+  "description": "Tier-1 shell section A",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   71.0,
+   202.4,
+   60.0
+  ]
+ },
+ {
+  "file": "V2-shell-tier-1-b",
+  "description": "Tier-1 shell section B",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   71.0,
+   202.4,
+   60.0
+  ]
+ },
+ {
+  "file": "V2-shell-tier-1-c",
+  "description": "Tier-1 shell section C (front)",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   122.0,
+   21.4,
+   60.0
+  ]
+ },
+ {
+  "file": "V2-shell-tier-2",
+  "description": "Tier-2 shell ring",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   229.8,
+   40.0
+  ]
+ },
+ {
+  "file": "V2-shell-tier-3",
+  "description": "Tier-3 shell / top cap",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   236.3,
+   70.0
+  ]
+ },
+ {
+  "file": "V2-brace",
+  "description": "Brace (n\u1eb9p)",
+  "process": "3d-print",
+  "quantity": 2,
+  "size_mm": [
+   56.0,
+   6.0,
+   40.0
+  ]
+ },
+ {
+  "file": "V2-sonar-bracket",
+  "description": "Ultrasonic sensor bracket",
+  "process": "3d-print",
+  "quantity": 4,
+  "size_mm": [
+   45.0,
+   35.0,
+   25.0
+  ]
+ },
+ {
+  "file": "V2-centring-roller",
+  "description": "Ball centring roller",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   85.0,
+   23.0,
+   23.0
+  ]
+ },
+ {
+  "file": "V2-ball-centring-guide",
+  "description": "Ball centring guide",
+  "process": "3d-print",
+  "quantity": 1,
+  "size_mm": [
+   126.0,
+   27.0,
+   105.0
+  ]
+ },
+ {
+  "file": "V2-acrylic-sheet-00",
+  "description": "Laser-cut 3 mm acrylic sheet (nested parts)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": null
+ },
+ {
+  "file": "V2-acrylic-sheet-01",
+  "description": "Laser-cut 3 mm acrylic sheet (nested parts)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": null
+ },
+ {
+  "file": "V2-acrylic-sheet-02",
+  "description": "Laser-cut 3 mm acrylic sheet (nested parts)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": null
+ }
+]

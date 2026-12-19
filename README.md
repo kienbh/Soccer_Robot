@@ -30,7 +30,7 @@ co-designed with **MeanLab**.
 
 | | |
 |---|---|
-| 🔩 **Mechanics** | 4-tier round chassis, 37 team-designed parts (omni + mecanum builds) as STL + STEP, DXF for laser-cut plates · [hardware/mechanical](hardware/mechanical/) |
+| 🔩 **Mechanics** | 4-tier round chassis, 37 team-designed parts (Version 1 omni X, Version 2, mecanum variant) as STL + STEP, DXF for laser-cut plates · [hardware/mechanical](hardware/mechanical/) |
 | ⚡ **Electronics** | wiring for driver modules **or** the team's STM32 control shield (6 motor drivers, kicker switch, power) · [hardware/electronics](hardware/electronics/) |
 | 💾 **Firmware** | one code base for **Arduino Uno/Nano/Mega, ESP32, STM32**, omni or mecanum, with safety built in · [firmware](firmware/) |
 | 📱 **Control app** | self-hosted web gamepad for phones, Bluetooth / USB gamepads, HTTP API · [docs/control-app](docs/control-app.md) |
@@ -58,6 +58,18 @@ co-designed with **MeanLab**.
   <img src="media/evolution.jpg" width="72%" alt="Three generations: V1 prototype, V2 printed shell, V3 with control shield and camera"><br>
   <sub>Three generations of the robot</sub>
 </p>
+
+## 🤖 Choose your version
+
+Two robot versions (plus a mecanum variant) were **designed separately – 3D prints and laser-cut plates
+alike. Do not mix their parts.** Every file name starts with its version code.
+
+| | Version 1 · Omni X ⭐ | Version 2 · Dec 2026 | Mecanum variant |
+|---|---|---|---|
+| Files | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/v2/`](hardware/mechanical/v2/) · `V2-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
+| Status | **recommended: drives smoothest, fully tested, matches firmware, simulator and guides** | newer redesign of shells, plates and ball centring; STL + DXF, no STEP yet | variant with eye displays |
+
+👉 **Building your first robot? Take Version 1 · Omni X.**
 
 ## 🧩 Build it your way
 
@@ -163,7 +175,7 @@ Wi-Fi team play, ROS 2 and reinforcement learning are next –
 
 ```
 Soccer_Robot/
-├── hardware/mechanical/   omni/ (standard) · mecanum/ · archive/   STL · STEP · DXF
+├── hardware/mechanical/   omni/ (V1, recommended) · v2/ · mecanum/ · archive/   STL · STEP · DXF
 ├── hardware/electronics/  wiring tables · control-shield/ (schematic)
 ├── firmware/              PlatformIO: Arduino · ESP32 · STM32
 ├── host/                  soccerbot Python library + examples

@@ -29,7 +29,7 @@ Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, b�
 
 | | |
 |---|---|
-| 🔩 **Cơ khí** | khung tròn 4 tầng, 37 chi tiết nhóm tự thiết kế (bản omni + mecanum) dạng STL + STEP, DXF cho tấm cắt laser · [hardware/mechanical](hardware/mechanical/) |
+| 🔩 **Cơ khí** | khung tròn 4 tầng, 37 chi tiết nhóm tự thiết kế (phiên bản 1 omni X, phiên bản 2, biến thể mecanum) dạng STL + STEP, DXF cho tấm cắt laser · [hardware/mechanical](hardware/mechanical/) |
 | ⚡ **Điện tử** | sơ đồ đấu dây cho module driver rời **hoặc** mạch điều khiển STM32 của nhóm (6 driver động cơ, mạch sút, nguồn) · [hardware/electronics](hardware/electronics/) |
 | 💾 **Firmware** | một mã nguồn cho **Arduino Uno/Nano/Mega, ESP32, STM32**, bánh omni hoặc mecanum, có sẵn cơ chế an toàn · [firmware](firmware/) |
 | 📱 **Ứng dụng điều khiển** | tay cầm ảo trên web tự chạy trên Pi cho điện thoại, tay cầm Bluetooth / USB, HTTP API · [docs/control-app](docs/control-app.md) |
@@ -57,6 +57,18 @@ Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, b�
   <img src="media/evolution.jpg" width="72%" alt="Ba thế hệ: V1 nguyên mẫu, V2 vỏ in 3D, V3 có mạch điều khiển và camera"><br>
   <sub>Ba thế hệ của robot</sub>
 </p>
+
+## 🤖 Chọn phiên bản
+
+Có hai phiên bản robot (và một biến thể mecanum), **thiết kế riêng biệt cả chi tiết in 3D lẫn tấm cắt
+laser (mica). Không lắp lẫn chi tiết giữa các bản.** Tên mọi file đều bắt đầu bằng mã phiên bản.
+
+| | Phiên bản 1 · Omni X ⭐ | Phiên bản 2 · 12/2026 | Biến thể Mecanum |
+|---|---|---|---|
+| File | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/v2/`](hardware/mechanical/v2/) · `V2-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
+| Trạng thái | **khuyên dùng: điều khiển mượt và chuẩn nhất, đã kiểm thử đầy đủ, khớp firmware, mô phỏng và hướng dẫn** | thiết kế mới cho vỏ, tấm mica và cơ cấu định tâm bóng; có STL + DXF, chưa có STEP | biến thể có màn hình mắt |
+
+👉 **Lần đầu làm robot? Chọn Phiên bản 1 · Omni X.**
 
 ## 🧩 Lắp theo cách của bạn
 

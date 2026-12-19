@@ -1,6 +1,6 @@
 [
  {
-  "file": "plate-1-base",
+  "file": "OX-plate-1-base",
   "description": "Tier-1 base plate (motors, battery)",
   "process": "laser",
   "quantity": 1,
@@ -16,7 +16,7 @@
   ]
  },
  {
-  "file": "plate-2-middle",
+  "file": "OX-plate-2-middle",
   "description": "Tier-2 plate (electronics)",
   "process": "laser",
   "quantity": 1,
@@ -32,7 +32,7 @@
   ]
  },
  {
-  "file": "shell-tier-1-b",
+  "file": "OX-shell-tier-1-b",
   "description": "Tier-1 shell, left section",
   "process": "print",
   "quantity": 1,
@@ -43,7 +43,7 @@
   ]
  },
  {
-  "file": "shell-tier-1-a",
+  "file": "OX-shell-tier-1-a",
   "description": "Tier-1 shell, rear section",
   "process": "print",
   "quantity": 1,
@@ -54,7 +54,7 @@
   ]
  },
  {
-  "file": "plate-3-top",
+  "file": "OX-plate-3-top",
   "description": "Tier-3 plate (computer, camera)",
   "process": "laser",
   "quantity": 1,
@@ -70,7 +70,7 @@
   ]
  },
  {
-  "file": "top-cap",
+  "file": "OX-top-cap",
   "description": "Top cap / head shell",
   "process": "print",
   "quantity": 1,
@@ -81,7 +81,7 @@
   ]
  },
  {
-  "file": "shell-tier-2",
+  "file": "OX-shell-tier-2",
   "description": "Tier-2 shell ring",
   "process": "print",
   "quantity": 1,
@@ -92,7 +92,7 @@
   ]
  },
  {
-  "file": "shell-tier-1-c",
+  "file": "OX-shell-tier-1-c",
   "description": "Tier-1 shell, right section",
   "process": "print",
   "quantity": 1,
@@ -103,7 +103,7 @@
   ]
  },
  {
-  "file": "dribbler-roller",
+  "file": "OX-dribbler-roller",
   "description": "Dribbler roller",
   "process": "print",
   "quantity": 1,
@@ -114,7 +114,7 @@
   ]
  },
  {
-  "file": "dribbler-frame",
+  "file": "OX-dribbler-frame",
   "description": "Dribbler frame (roller + motor mount)",
   "process": "print",
   "quantity": 1,
@@ -125,7 +125,7 @@
   ]
  },
  {
-  "file": "dribbler-motor-clamp",
+  "file": "OX-dribbler-motor-clamp",
   "description": "Dribbler motor clamp",
   "process": "print",
   "quantity": 1,
@@ -136,7 +136,7 @@
   ]
  },
  {
-  "file": "motor-mount",
+  "file": "OX-motor-mount",
   "description": "Drive motor mount",
   "process": "print",
   "quantity": 4,
@@ -147,7 +147,7 @@
   ]
  },
  {
-  "file": "wheel-coupler",
+  "file": "OX-wheel-coupler",
   "description": "Motor shaft to wheel coupler",
   "process": "print",
   "quantity": 4,
@@ -158,7 +158,7 @@
   ]
  },
  {
-  "file": "shell-alignment-clip",
+  "file": "OX-shell-alignment-clip",
   "description": "Alignment clip between tier-2 shell and plate",
   "process": "print",
   "quantity": 4,
@@ -169,7 +169,7 @@
   ]
  },
  {
-  "file": "kicker-plate",
+  "file": "OX-kicker-plate",
   "description": "Kicker plate on the solenoid plunger",
   "process": "print",
   "quantity": 1,
@@ -180,7 +180,7 @@
   ]
  },
  {
-  "file": "plate-stiffener",
+  "file": "OX-plate-stiffener",
   "description": "Stiffener plate under tier 1",
   "process": "laser",
   "quantity": 1,
@@ -196,7 +196,7 @@
   ]
  },
  {
-  "file": "sonar-bracket",
+  "file": "OX-sonar-bracket",
   "description": "HC-SR04 / SRF05 bracket",
   "process": "print",
   "quantity": 1,
@@ -207,7 +207,7 @@
   ]
  },
  {
-  "file": "camera-bracket",
+  "file": "OX-camera-bracket",
   "description": "Camera bracket",
   "process": "print",
   "quantity": 1,

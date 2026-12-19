@@ -17,7 +17,7 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 |---|---|---|---|---|
 | Wheel gearmotor | DC 12 V JGA25-370 gearmotor, 280 rpm (no load), D shaft | 4 | all | same motor for all four wheels |
 | Omni wheel | 58-60 mm aluminium-hub omni wheel | 4 | all | mecanum build: 4 x 60 mm mecanum wheels instead |
-| Wheel coupler | printed (hardware/mechanical/omni/stl/wheel-coupler.stl) + M3 set screw | 4 | all |  |
+| Wheel coupler | printed (hardware/mechanical/omni/stl/OX-wheel-coupler.stl) + M3 set screw | 4 | all |  |
 
 ## Dribbler
 
