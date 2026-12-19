@@ -222,5 +222,16 @@
    6.0,
    40.0
   ]
+ },
+ {
+  "file": "MC-sonar-bracket",
+  "description": "Ultrasonic sensor bracket (from the Dec 2026 print set, not in the STEP)",
+  "process": "3d-print",
+  "quantity": 4,
+  "size_mm": [
+   45.0,
+   35.0,
+   25.0
+  ]
  }
 ]

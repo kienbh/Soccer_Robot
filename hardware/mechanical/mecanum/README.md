@@ -1,14 +1,14 @@
-# Mecanum variant (`MC-`)
+# Version 2 · Mecanum (`MC-`)
 
-> ⚠️ Every file in this folder belongs to **Mecanum variant** only. Do not combine these parts with the
+> ⚠️ Every file in this folder belongs to **Version 2 · Mecanum** only. Do not combine these parts with the
 > **Version 1 · Omni X** files in [`../omni/`](../omni/) (`OX-` prefix): the two robots were designed
 > separately, 3D prints and laser-cut plates alike, and their sizes and holes differ.
 >
-> Mọi file trong thư mục này chỉ thuộc **bản biến thể Mecanum**. Không lắp lẫn với chi tiết `OX-` của phiên bản kia.
+> Mọi file trong thư mục này chỉ thuộc **Phiên bản 2 · Mecanum**. Không lắp lẫn với chi tiết `OX-` của phiên bản kia.
 
-Separate design: rectangular wheel base with four mecanum wheels mounted like a car, plus a bezel and cover for two round eye displays. Build the firmware with `-D DRIVE_MECANUM`.
+Version 2 (Dec 2026), designed separately from Version 1: rectangular wheel base with four mecanum wheels mounted like a car, plus a bezel and cover for two round eye displays. Build the firmware with `-D DRIVE_MECANUM`.
 
-<p align="center"><img src="parts-overview.jpg" width="100%" alt="All parts of Mecanum variant"></p>
+<p align="center"><img src="parts-overview.jpg" width="100%" alt="All parts of Version 2 · Mecanum"></p>
 
 | Folder | Content |
 |---|---|
@@ -39,5 +39,6 @@ Separate design: rectangular wheel base with four mecanum wheels mounted like a 
 | `MC-top-cap` | Top cap / head shell | 1 | 3D print |
 | `MC-eye-bezel` | Eye display bezel | 2 | 3D print |
 | `MC-eye-cover` | Eye display cover | 2 | 3D print |
+| `MC-sonar-bracket` | Ultrasonic sensor bracket (from the Dec 2026 print set) | 4 | 3D print |
 
 Previews, sizes and print settings: [mechanical README](../README.md).

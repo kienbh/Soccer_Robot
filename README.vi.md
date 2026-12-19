@@ -29,7 +29,7 @@ Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, b�
 
 | | |
 |---|---|
-| 🔩 **Cơ khí** | khung tròn 4 tầng, 37 chi tiết nhóm tự thiết kế (phiên bản 1 omni X, phiên bản 2, biến thể mecanum) dạng STL + STEP, DXF cho tấm cắt laser · [hardware/mechanical](hardware/mechanical/) |
+| 🔩 **Cơ khí** | khung tròn 4 tầng, 37 chi tiết nhóm tự thiết kế (phiên bản 1 omni X, phiên bản 2 mecanum) dạng STL + STEP, DXF cho tấm cắt laser · [hardware/mechanical](hardware/mechanical/) |
 | ⚡ **Điện tử** | sơ đồ đấu dây cho module driver rời **hoặc** mạch điều khiển STM32 của nhóm (6 driver động cơ, mạch sút, nguồn) · [hardware/electronics](hardware/electronics/) |
 | 💾 **Firmware** | một mã nguồn cho **Arduino Uno/Nano/Mega, ESP32, STM32**, bánh omni hoặc mecanum, có sẵn cơ chế an toàn · [firmware](firmware/) |
 | 📱 **Ứng dụng điều khiển** | tay cầm ảo trên web tự chạy trên Pi cho điện thoại, tay cầm Bluetooth / USB, HTTP API · [docs/control-app](docs/control-app.md) |
@@ -60,13 +60,14 @@ Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, b�
 
 ## 🤖 Chọn phiên bản
 
-Có hai phiên bản robot (và một biến thể mecanum), **thiết kế riêng biệt cả chi tiết in 3D lẫn tấm cắt
-laser (mica). Không lắp lẫn chi tiết giữa các bản.** Tên mọi file đều bắt đầu bằng mã phiên bản.
+Có **hai phiên bản robot, thiết kế riêng biệt cả chi tiết in 3D lẫn tấm cắt laser (mica). Không lắp lẫn
+chi tiết giữa hai bản.** Tên mọi file đều bắt đầu bằng mã phiên bản.
 
-| | Phiên bản 1 · Omni X ⭐ | Phiên bản 2 · 12/2026 | Biến thể Mecanum |
-|---|---|---|---|
-| File | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/v2/`](hardware/mechanical/v2/) · `V2-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
-| Trạng thái | **khuyên dùng: điều khiển mượt và chuẩn nhất, đã kiểm thử đầy đủ, khớp firmware, mô phỏng và hướng dẫn** | thiết kế mới cho vỏ, tấm mica và cơ cấu định tâm bóng; có STL + DXF, chưa có STEP | biến thể có màn hình mắt |
+| | Phiên bản 1 · Omni X ⭐ | Phiên bản 2 · Mecanum (12/2026) |
+|---|---|---|
+| File | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
+| Bánh xe | 4 bánh omni đặt chéo 45° | 4 bánh mecanum đặt như ô tô, có thêm màn hình mắt |
+| Trạng thái | **khuyên dùng: điều khiển mượt và chuẩn nhất, đã kiểm thử đầy đủ, khớp firmware, mô phỏng và hướng dẫn** | thiết kế mới hơn, xuất từ file STEP lắp ráp; bánh mecanum cần sàn phẳng, cứng |
 
 👉 **Lần đầu làm robot? Chọn Phiên bản 1 · Omni X.**
 
@@ -92,7 +93,7 @@ hoặc tự làm theo [sơ đồ nguyên lý công khai](hardware/electronics/co
 | Máy tính xử lý (brain) | Raspberry Pi / Jetson hoặc laptop | Raspberry Pi 4/5 | Raspberry Pi 5 / Jetson Orin Nano |
 | Nạp chương trình | `pio run -e uno` / `-e bluepill` | `pio run -e esp32` | `pio run -e stm32_shield` |
 
-Arduino Mega, các mạch cầu H khác (H-bridge: DRV8871, BTS7960…) và khung bánh mecanum cũng được hỗ trợ –
+Arduino Mega, các mạch cầu H khác (H-bridge: DRV8871, BTS7960…) và khung bánh mecanum của phiên bản 2 cũng được hỗ trợ –
 xem **[các lựa chọn nền tảng](docs/platform-options.md)** và **[danh sách vật tư](bom/)**.
 
 ## 📱 Lái bằng điện thoại (đề xuất)

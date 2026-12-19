@@ -1,7 +1,7 @@
 # Version 1 · Omni X (`OX-`)
 
 > ⚠️ Every file in this folder belongs to **Version 1 · Omni X** only. Do not combine these parts with the
-> **Mecanum variant** files in [`../mecanum/`](../mecanum/) (`MC-` prefix): the two robots were designed
+> **Version 2 · Mecanum** files in [`../mecanum/`](../mecanum/) (`MC-` prefix): the two robots were designed
 > separately, 3D prints and laser-cut plates alike, and their sizes and holes differ.
 >
 > Mọi file trong thư mục này chỉ thuộc **Phiên bản 1 · Omni X (khuyên dùng, chạy mượt nhất)**. Không lắp lẫn với chi tiết `MC-` của phiên bản kia.

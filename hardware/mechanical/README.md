@@ -10,21 +10,22 @@ Every part the team designed, exported from the SolidWorks assemblies in its **a
 STL for printing, STEP for editing in any CAD tool, DXF outlines for the laser-cut plates.
 Bought parts (motors, wheels, pulleys, bearings, electronics, screws) are listed in the [BOM](../../bom/).
 
-> ⚠️ **Separate designs – do not mix their parts.** Each version was designed on its own,
-> **3D-printed parts and laser-cut plates alike**: parts with the same role have different sizes and
-> holes. Every file name therefore starts with its version code.
+> ⚠️ **Two separate designs – do not mix their parts.** Version 1 and Version 2 were designed on their own,
+> **3D-printed parts and laser-cut plates alike**: parts with the same role have different sizes and holes.
+> Every file name therefore starts with its version code: **`OX-`** = Version 1, **`MC-`** = Version 2.
 
-| | **Version 1 · Omni X** (`OX-`) ⭐ recommended | **Version 2 · Dec 2026** (`V2-`) | Mecanum variant (`MC-`) |
-|---|---|---|---|
-| Folder | [`omni/`](omni/) | [`v2/`](v2/) | [`mecanum/`](mecanum/) |
-| Wheels | 4 omni wheels at 45° (X) | see version notes | 4 mecanum wheels, car-style |
-| Laser-cut plates | 4 (base 218.8 × 218.8, middle, top, stiffener) | 3 acrylic sheets | 3 (base 230 × 221, middle, top) |
-| 3D-printed parts | 14 designs, 23 pieces | 9 designs, 13 pieces | 16 designs, 25 pieces (incl. eye-display bezel) |
-| Source | exported from the STEP assembly | the team's print set, STL + DXF (no STEP yet) | exported from the STEP assembly |
-| Firmware · simulator | default (`DRIVE_OMNI`) · yes | – | `-D DRIVE_MECANUM` · not yet |
-| Status | **drives smoothest, fully tested – start here** | newer redesign of shells, plates and ball centring | variant |
+| | **Version 1 · Omni X** (`OX-`) ⭐ recommended | **Version 2 · Mecanum** (`MC-`, Dec 2026) |
+|---|---|---|
+| Folder | [`omni/`](omni/) | [`mecanum/`](mecanum/) |
+| Wheels | 4 omni wheels at 45° (X) | 4 mecanum wheels, car-style |
+| Laser-cut plates | 4 (base 218.8 × 218.8, middle, top, stiffener) | 3 (base 230 × 221, middle, top) |
+| 3D-printed parts | 14 designs, 23 pieces | 17 designs, 29 pieces (incl. eye-display bezel/cover, sonar brackets) |
+| Source | exported from the STEP assembly | exported from the STEP assembly (= the Dec 2026 print set) |
+| Firmware | default (`DRIVE_OMNI`) | build with `-D DRIVE_MECANUM` |
+| 3D simulator | yes | not yet |
+| Status | **drives smoothest and most precisely, fully tested – start here** | newer design; mecanum wheels need a flat, hard floor |
 
-Old team print sets (as printed, Vietnamese file names) stay in [`archive/`](archive/) (2024-09, 2025-03) for reference.
+Old team print sets (as printed, Vietnamese or original file names) are kept in [`archive/`](archive/) for reference.
 
 `OX-assembly-own-parts.step` / `MC-assembly-own-parts.step` in each folder holds all of the team's parts in place, so you can open
 the robot in FreeCAD, Fusion 360, Onshape or SolidWorks and design your own version on top of it.
@@ -98,13 +99,7 @@ Click any STL link: GitHub shows it as an interactive 3D view you can rotate in 
 | <img src="omni/preview/OX-top-cap.jpg" width="120" alt="top-cap"> | **OX-top-cap** – Top cap / head shell | 1 | 3D print | 230 × 230 × 70 | [STL](omni/stl/OX-top-cap.stl) · [STEP](omni/step/OX-top-cap.step) |
 | <img src="omni/preview/OX-wheel-coupler.jpg" width="120" alt="wheel-coupler"> | **OX-wheel-coupler** – Motor shaft to wheel coupler | 4 | 3D print | 9 × 9 × 22.5 | [STL](omni/stl/OX-wheel-coupler.stl) · [STEP](omni/step/OX-wheel-coupler.step) |
 
-## Version 2 · Dec 2026 (`V2-`)
-
-<p align="center"><img src="v2/parts-overview.jpg" width="100%" alt="Version 2 printed parts"></p>
-
-Parts list, sizes and the three acrylic sheets: [`v2/README.md`](v2/README.md).
-
-## Mecanum variant parts (`MC-`)
+## Version 2 · Mecanum parts (`MC-`)
 
 <p align="center"><img src="mecanum/parts-overview.jpg" width="100%" alt="All team-designed parts of the mecanum build"></p>
 

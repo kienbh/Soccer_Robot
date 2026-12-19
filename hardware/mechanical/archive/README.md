@@ -1,11 +1,12 @@
 # Archive: team print sets
 
 The files the team actually printed and laser-cut, kept as they were (file names are Vietnamese
-without accents; `xN` = quantity). For new builds use [`../omni/`](../omni/) (Version 1, recommended) or [`../v2/`](../v2/) (Version 2).
+without accents; `xN` = quantity). For new builds use [`../omni/`](../omni/) (Version 1, recommended) or [`../mecanum/`](../mecanum/) (Version 2).
 
 | Folder | What it is |
 |---|---|
 | `2024-09/` | first full set, matches the omni assembly (Robot Frame Assembly 3) |
+| `2026-12-v2-print-set/` | Version 2 (mecanum) set as printed and laser-cut, Dec 2026; identical to the STEP export in `../mecanum/` |
 | `2025-03/` | revised shells and mounts, same layout |
 
 | Vietnamese | English |

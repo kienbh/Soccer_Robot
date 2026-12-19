@@ -68,7 +68,7 @@ with `python -m soccerbot.teleop --port COM5`.
 
 ## Drive base
 
-| | Omni X (standard) | Mecanum (variant) |
+| | Version 1 · Omni X (recommended) | Version 2 · Mecanum |
 |---|---|---|
 | CAD | `hardware/mechanical/omni/` | `hardware/mechanical/mecanum/` |
 | Wheels | 4 × 58–60 mm omni | 4 × 60 mm mecanum |

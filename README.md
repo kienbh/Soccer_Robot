@@ -30,7 +30,7 @@ co-designed with **MeanLab**.
 
 | | |
 |---|---|
-| 🔩 **Mechanics** | 4-tier round chassis, 37 team-designed parts (Version 1 omni X, Version 2, mecanum variant) as STL + STEP, DXF for laser-cut plates · [hardware/mechanical](hardware/mechanical/) |
+| 🔩 **Mechanics** | 4-tier round chassis, 37 team-designed parts (Version 1 omni X, Version 2 mecanum) as STL + STEP, DXF for laser-cut plates · [hardware/mechanical](hardware/mechanical/) |
 | ⚡ **Electronics** | wiring for driver modules **or** the team's STM32 control shield (6 motor drivers, kicker switch, power) · [hardware/electronics](hardware/electronics/) |
 | 💾 **Firmware** | one code base for **Arduino Uno/Nano/Mega, ESP32, STM32**, omni or mecanum, with safety built in · [firmware](firmware/) |
 | 📱 **Control app** | self-hosted web gamepad for phones, Bluetooth / USB gamepads, HTTP API · [docs/control-app](docs/control-app.md) |
@@ -61,13 +61,14 @@ co-designed with **MeanLab**.
 
 ## 🤖 Choose your version
 
-Two robot versions (plus a mecanum variant) were **designed separately – 3D prints and laser-cut plates
-alike. Do not mix their parts.** Every file name starts with its version code.
+There are **two robot versions, designed separately – 3D-printed parts and laser-cut plates alike.
+Do not mix their parts.** Every file name starts with its version code.
 
-| | Version 1 · Omni X ⭐ | Version 2 · Dec 2026 | Mecanum variant |
-|---|---|---|---|
-| Files | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/v2/`](hardware/mechanical/v2/) · `V2-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
-| Status | **recommended: drives smoothest, fully tested, matches firmware, simulator and guides** | newer redesign of shells, plates and ball centring; STL + DXF, no STEP yet | variant with eye displays |
+| | Version 1 · Omni X ⭐ | Version 2 · Mecanum (Dec 2026) |
+|---|---|---|
+| Files | [`hardware/mechanical/omni/`](hardware/mechanical/omni/) · `OX-*` | [`hardware/mechanical/mecanum/`](hardware/mechanical/mecanum/) · `MC-*` |
+| Wheels | 4 omni wheels at 45° | 4 mecanum wheels, car-style, plus eye displays |
+| Status | **recommended: drives smoothest and most precisely, fully tested, matches the firmware, simulator and guides** | newer design, exported from its STEP assembly; mecanum wheels need a flat, hard floor |
 
 👉 **Building your first robot? Take Version 1 · Omni X.**
 
@@ -94,7 +95,7 @@ or build your own from the [open schematic](hardware/electronics/control-shield/
 | Brain | Raspberry Pi / Jetson or a laptop | Raspberry Pi 4/5 | Raspberry Pi 5 / Jetson Orin Nano |
 | Flash | `pio run -e uno` / `-e bluepill` | `pio run -e esp32` | `pio run -e stm32_shield` |
 
-Arduino Mega, other H-bridges (DRV8871, BTS7960…) and the mecanum chassis are supported too –
+Arduino Mega, other H-bridges (DRV8871, BTS7960…) and the Version 2 mecanum chassis are supported too –
 see **[platform options](docs/platform-options.md)**, the **[wiring](hardware/electronics/)** and the **[bill of materials](bom/)**.
 
 ## 📱 Drive it from your phone (proposal)
@@ -175,7 +176,7 @@ Wi-Fi team play, ROS 2 and reinforcement learning are next –
 
 ```
 Soccer_Robot/
-├── hardware/mechanical/   omni/ (V1, recommended) · v2/ · mecanum/ · archive/   STL · STEP · DXF
+├── hardware/mechanical/   omni/ (V1, recommended) · mecanum/ (V2) · archive/   STL · STEP · DXF
 ├── hardware/electronics/  wiring tables · control-shield/ (schematic)
 ├── firmware/              PlatformIO: Arduino · ESP32 · STM32
 ├── host/                  soccerbot Python library + examples

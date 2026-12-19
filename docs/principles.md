@@ -24,7 +24,7 @@ still goes in the commanded direction, only slower.
 Code: [`firmware/lib/soccer/src/soccer/Kinematics.h`](../firmware/lib/soccer/src/soccer/Kinematics.h),
 the same equations drive the [web simulator](../simulation/web/).
 
-**Mecanum variant.** Mecanum wheels have rollers at 45° to the axle and are mounted like a car's:
+**Version 2 · Mecanum.** Mecanum wheels have rollers at 45° to the axle and are mounted like a car's:
 
 ```
 FL = vx − vy − (a+b)·w     FR = vx + vy + (a+b)·w
@@ -33,7 +33,7 @@ RL = vx + vy − (a+b)·w     RR = vx − vy + (a+b)·w
 
 with *a* = half wheelbase (76 mm) and *b* = half track (90 mm). Build with `-D DRIVE_MECANUM`.
 
-| | Omni X (standard) | Mecanum (variant) |
+| | Version 1 · Omni X (recommended) | Version 2 · Mecanum |
 |---|---|---|
 | Strafe speed | same in every direction | slower sideways (roller slip) |
 | Pushing power forward | ~0.7× of one wheel per wheel | full, like a car |
