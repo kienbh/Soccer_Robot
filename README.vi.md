@@ -18,7 +18,7 @@ thư viện Python cho Raspberry Pi và Jetson, mô phỏng 3D trên trình duy�
 trường học, câu lạc bộ hay từng sinh viên đều có thể tự làm một con, học từ nó và phát triển tiếp,
 đến tận một đội robot tự hành.
 
-Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, bởi **nhóm VJU-BCSE** (chương trình Khoa học và Kỹ thuật máy tính).
+Thực hiện tại **Trường Đại học Việt Nhật (VJU), ĐHQGHN**, bởi **nhóm VJU-BCSE** (chương trình Khoa học và Kỹ thuật máy tính), đồng thiết kế với **MeanLab**.
 
 <p align="center">
   <img src="media/hero-3v3.gif" width="560" alt="Trận 3 đấu 3 trong mô phỏng: chuyền bóng, tranh chấp và ghi bàn"><br>

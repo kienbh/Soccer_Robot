@@ -18,7 +18,8 @@ files, the control PCB, firmware for Arduino / ESP32 / STM32, a Python library f
 Jetson, a browser simulator and a physics model** – so a school, a club or a student can build one,
 learn from it and take it further, all the way to an autonomous team.
 
-Made at **Vietnam Japan University (VNU)** by the **VJU-BCSE team** (Bachelor of Computer Science and Engineering).
+Made at **Vietnam Japan University (VNU)** by the **VJU-BCSE team** (Bachelor of Computer Science and Engineering),
+co-designed with **MeanLab**.
 
 <p align="center">
   <img src="media/hero-3v3.gif" width="560" alt="3 vs 3 match in the simulator: passing, tackling and a goal"><br>

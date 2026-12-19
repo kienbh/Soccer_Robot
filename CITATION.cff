@@ -3,6 +3,7 @@ message: "If you use this platform in teaching or research, please cite it."
 title: "Soccer Robot: an open-source RoboCup-style soccer robot platform"
 authors:
   - name: "VJU-BCSE Soccer Robot Team, Vietnam Japan University"
+  - name: "MeanLab"
   - family-names: "Bui"
     given-names: "Huy Kien"
     affiliation: "Vietnam Japan University, Vietnam National University, Hanoi"

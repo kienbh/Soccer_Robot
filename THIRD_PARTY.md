@@ -22,6 +22,10 @@ Soccer Robot Team, **except** the items below.
 | [PyBullet](https://pybullet.org/) | used, not included, zlib License |
 | [OpenCascade (cadquery-ocp)](https://github.com/CadQuery/OCP), trimesh, ezdxf | used by the CAD export tools, not included |
 
+## Credits
+
+The robot was co-designed by the VJU-BCSE team and **MeanLab**; both release the design here under the MIT License.
+
 ## References and inspiration
 
 * [DeepSoccer](https://github.com/kimbring2/DeepSoccer) by kimbring2 (Apache-2.0) – design and documentation reference; no files copied.
