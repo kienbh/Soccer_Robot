@@ -8,6 +8,7 @@ the kicker switch, power regulation, battery sensing and level-shifted ultrasoni
 * **Schematic:** [`schematic.pdf`](schematic.pdf) (KiCad, rev 1.0, 2024-11-11)
 * **KiCad sources, Gerbers, BOM and pick-and-place:** to be added to `source/` and `manufacturing/`
   (see [the release checklist](#release-checklist)). Until then, the schematic is the reference.
+* **Get a board:** [PCB order request](https://github.com/kienbh/Soccer_Robot/issues/new?template=pcb-order.yml), or email buihuykien1311@gmail.com / Mr. Đức (MeanLab) meanlabvietnam@gmail.com
 * **Firmware profile:** [`firmware/include/boards/bluepill_shield.h`](../../../firmware/include/boards/bluepill_shield.h), env `stm32_shield`
 
 ## Blocks

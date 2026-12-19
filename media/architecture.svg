@@ -64,7 +64,7 @@
     <text x="72" y="496" font-weight="400" font-size="12" fill="#55655b">L298N · TB6612 · DRV8833 · A4950 · BTS7960</text>
     <rect x="372" y="450" width="190" height="60" rx="10" fill="#eef1f6"/>
     <text x="386" y="474">4× wheel motor</text>
-    <text x="386" y="496" font-weight="400" font-size="13" fill="#55655b">JGA25-370 12 V, omni</text>
+    <text x="386" y="496" font-weight="400" font-size="13" fill="#55655b">JGA25-370 12 V 280 rpm</text>
     <rect x="576" y="450" width="170" height="60" rx="10" fill="#eef1f6"/>
     <text x="590" y="474">Dribbler roller</text>
     <text x="590" y="496" font-weight="400" font-size="13" fill="#55655b">motor + S2M belt</text>

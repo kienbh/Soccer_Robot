@@ -5,6 +5,8 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 * **Recipes:** `all` = every build; `starter` = Arduino + L298N; `maker` = ESP32 + TB6612 + Pi;
   `competition` = STM32 control shield + Pi/Jetson (see [platform options](../docs/platform-options.md)).
+* **Motors:** all five are **DC 12 V JGA25-370 gearmotors**: the four wheels use the **280 rpm** version,
+  the dribbler a much faster one (about **1448 rpm**). Same body and mounts, different gearbox.
 * No prices on purpose: they change by country and month. Most parts are standard maker-shop items.
 * Machine-readable: [`bom.csv`](bom.csv) – filter the `recipes` column for your build.
 
@@ -13,7 +15,7 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 | Item | Specification | Qty | Recipes | Notes |
 |---|---|---|---|---|
-| Wheel gearmotor | JGA25-370 12 V gearmotor (~620 rpm no-load) with D shaft | 4 | all | same motor for all four wheels |
+| Wheel gearmotor | DC 12 V JGA25-370 gearmotor, 280 rpm (no load), D shaft | 4 | all | same motor for all four wheels |
 | Omni wheel | 58-60 mm aluminium-hub omni wheel | 4 | all | mecanum build: 4 x 60 mm mecanum wheels instead |
 | Wheel coupler | printed (hardware/mechanical/omni/stl/wheel-coupler.stl) + M3 set screw | 4 | all |  |
 
@@ -21,7 +23,7 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 | Item | Specification | Qty | Recipes | Notes |
 |---|---|---|---|---|
-| Dribbler motor | JGA25-370 12 V gearmotor | 1 | all |  |
+| Dribbler motor | DC 12 V JGA25-370 gearmotor, about 1448 rpm (no load) – check the exact ratio | 1 | all | faster motor: spins the roller through the 20T S2M belt |
 | Timing belt | S2M (2 mm pitch) closed belt sized to the frame | 1 | all | check length on the assembly before ordering |
 | Timing pulley | 20T S2M pulley for the motor and roller shafts | 2 | all |  |
 | Ball bearing | small flanged bearing for the roller shaft | 2 | all | match your shaft diameter |
@@ -32,9 +34,9 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 | Item | Specification | Qty | Recipes | Notes |
 |---|---|---|---|---|
-| Push solenoid | 12 V push-type solenoid | 1 | all |  |
-| MOSFET | logic-level N-MOSFET (e.g. IRLZ44N) + 100 ohm gate + 10k pull-down | 1 | starter, maker | on the shield already |
-| Flyback diode | 1N4007 or 1N5819 across the coil | 1 | starter, maker | on the shield already |
+| Push solenoid | 12 V push-type solenoid, under 2 A if driven by an L298N channel | 1 | all |  |
+| MOSFET | logic-level N-MOSFET (e.g. IRLZ44N) + 100 ohm gate + 10k pull-down | 1 | maker | starter: the 6th L298N channel drives the solenoid; on the shield already |
+| Flyback diode | 1N4007 or 1N5819 across the coil | 1 | maker | L298N modules have them built in; on the shield already |
 
 ## Frame
 
@@ -61,7 +63,7 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 | Item | Specification | Qty | Recipes | Notes |
 |---|---|---|---|---|
-| Arduino Uno or Nano (or Mega) | ATmega328P / ATmega2560 board | 1 | starter |  |
+| Arduino Uno / Nano / Mega or STM32 Blue Pill | ATmega328P / ATmega2560 board | 1 | starter |  |
 | Motor driver module | L298N dual H-bridge | 3 | starter | TB6612FNG also works |
 | ESP32 DevKitC | ESP32-WROOM-32 | 1 | maker |  |
 | Motor driver module | TB6612FNG dual driver | 3 | maker |  |
@@ -72,7 +74,7 @@ Everything you need to buy for one robot, besides the parts you 3D print and las
 
 | Item | Specification | Qty | Recipes | Notes |
 |---|---|---|---|---|
-| Single-board computer | Raspberry Pi 4 or 5 (or Jetson Orin Nano) | 1 | maker, competition | starter uses a laptop over USB |
+| Single-board computer | Raspberry Pi 4 or 5 (or Jetson Orin Nano) | 1 | all | runs the web control app; starter can use a laptop instead |
 | microSD card | 32 GB+ | 1 | maker, competition |  |
 | Camera | 160 degree wide-angle Pi camera (CSI) or USB camera | 1 | maker, competition |  |
 | Gamepad | USB or Bluetooth gamepad | 1 | all | for teleop |

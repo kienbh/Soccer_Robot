@@ -40,8 +40,9 @@ with *a* = half wheelbase (76 mm) and *b* = half track (90 mm). Build with `-D D
 | Floor | works on carpet and mats | needs a flat, hard floor |
 | Footprint | round body, fits a ball mouth | rectangular wheel base |
 
-**Speed, roughly.** A JGA25-370 gearmotor rated ~620 rpm no-load at 12 V on a 29.8 mm wheel gives
-~1.9 m/s at the rim and, through the 45° geometry, ~2.7 m/s forward at most, **no load, in theory**.
+**Speed, roughly.** The drive motors are **DC 12 V JGA25-370 gearmotors, 280 rpm** (no load). On a
+29.8 mm wheel that is ~0.87 m/s at the rim and, through the 45° geometry, ~1.2 m/s forward at most,
+**no load, in theory**.
 Real speed is lower; the firmware limits commands to 60 % (`SPEED_LIMIT` in `config.h`) while you learn
 to drive. Without encoders, commands are fractions of full speed; add encoders to close the loop
 (see the [roadmap](autonomy-roadmap.md)).

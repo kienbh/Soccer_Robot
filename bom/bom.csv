@@ -1,8 +1,8 @@
 category,item,specification,qty,recipes,notes
-Drive,Wheel gearmotor,JGA25-370 12 V gearmotor (~620 rpm no-load) with D shaft,4,all,same motor for all four wheels
+Drive,Wheel gearmotor,"DC 12 V JGA25-370 gearmotor, 280 rpm (no load), D shaft",4,all,same motor for all four wheels
 Drive,Omni wheel,58-60 mm aluminium-hub omni wheel,4,all,mecanum build: 4 x 60 mm mecanum wheels instead
 Drive,Wheel coupler,printed (hardware/mechanical/omni/stl/wheel-coupler.stl) + M3 set screw,4,all,
-Dribbler,Dribbler motor,JGA25-370 12 V gearmotor,1,all,
+Dribbler,Dribbler motor,"DC 12 V JGA25-370 gearmotor, about 1448 rpm (no load) – check the exact ratio",1,all,faster motor: spins the roller through the 20T S2M belt
 Dribbler,Timing belt,S2M (2 mm pitch) closed belt sized to the frame,1,all,check length on the assembly before ordering
 Dribbler,Timing pulley,20T S2M pulley for the motor and roller shafts,2,all,
 Dribbler,Ball bearing,small flanged bearing for the roller shaft,2,all,match your shaft diameter

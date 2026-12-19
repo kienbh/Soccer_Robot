@@ -70,7 +70,8 @@ cần cầu chì, dây nguồn đủ to, kiểm tra cực tính kỹ ([lưu ý a
 
 **B · Mạch điều khiển PCB – phương án tốt hơn.** Một bo mạch gồm STM32, sáu driver động cơ, mạch sút và
 nguồn cho Pi: cắm là chạy. **[Đặt mua mạch đã lắp sẵn](https://github.com/kienbh/Soccer_Robot/issues/new?template=pcb-order.yml)**
-từ nhóm, hoặc tự làm theo [sơ đồ nguyên lý công khai](hardware/electronics/control-shield/).
+từ nhóm (hoặc gửi email: TS. Bùi Huy Kiên [buihuykien1311@gmail.com](mailto:buihuykien1311@gmail.com) · Mr. Đức, MeanLab [meanlabvietnam@gmail.com](mailto:meanlabvietnam@gmail.com)),
+hoặc tự làm theo [sơ đồ nguyên lý công khai](hardware/electronics/control-shield/).
 
 | | 🟢 Nhập môn | 🟡 Maker | 🔴 Thi đấu |
 |---|---|---|---|

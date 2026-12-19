@@ -8,6 +8,7 @@ body:
       value: |
         Thanks for your interest! The maintainer will reply here with price, lead time and payment details.
         Please do **not** post your phone number or home address in this public issue; we will arrange that privately.
+        You can also email buihuykien1311@gmail.com or Mr. Đức (MeanLab) at meanlabvietnam@gmail.com.
   - type: dropdown
     id: item
     attributes:

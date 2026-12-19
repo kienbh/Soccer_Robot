@@ -72,7 +72,8 @@ battery shorts and burns easily: fuse, thick power wires, polarity checks
 
 **B · Control shield PCB – the better way.** One board with the STM32, six motor drivers, the kicker
 switch and the Pi's power and header: plug in and go. **[Order an assembled board](https://github.com/kienbh/Soccer_Robot/issues/new?template=pcb-order.yml)**
-from the team, or build your own from the [open schematic](hardware/electronics/control-shield/).
+from the team (or email [buihuykien1311@gmail.com](mailto:buihuykien1311@gmail.com) · Mr. Đức, MeanLab [meanlabvietnam@gmail.com](mailto:meanlabvietnam@gmail.com)),
+or build your own from the [open schematic](hardware/electronics/control-shield/).
 
 | | 🟢 Starter (A) | 🟡 Maker (A) | 🔴 Competition (B) |
 |---|---|---|---|

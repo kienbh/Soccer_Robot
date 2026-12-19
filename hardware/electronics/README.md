@@ -118,6 +118,13 @@ Assembled and tested boards are available from the team. **To order, open a
 [@kienbh](https://github.com/kienbh) will reply with a quote. You can also build your own from the
 published schematic – the design is MIT licensed.
 
+Prefer email? Write to either:
+
+| Contact | Email |
+|---|---|
+| Dr. Bùi Huy Kiên (VJU-BCSE) | [buihuykien1311@gmail.com](mailto:buihuykien1311@gmail.com) |
+| Mr. Đức (MeanLab) | [meanlabvietnam@gmail.com](mailto:meanlabvietnam@gmail.com) |
+
 ## Power, for every build
 
 ```
