@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soccer Robot · 3D simulator</title>
+<meta name="claude:search" content="Browser 3D simulator of the open-source VJU-BCSE Soccer Robot in two builds: omni X-drive and mecanum. Rotate the model, explode the tiers, toggle part groups, then drive the robot with the keyboard on a mini pitch to dribble and kick, with live wheel speeds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: 3D view fills the screen, 340px control panel on the right; stacked below 760px. */
+:root{
+  --bg:#eef1f0; --panel:#ffffff; --ink:#182024; --muted:#5d6a70; --line:#d5dcdb;
+  --accent:#b98a00; --accent-fill:#f2c230; --field:#2f7d4f; --scene:#dfe6e4;
+  --font:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171a; --panel:#1a2125; --ink:#e8eeec; --muted:#93a1a6; --line:#2c373c;
+  --accent:#f2c230; --accent-fill:#f2c230; --field:#27693f; --scene:#0d1215; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171a; --panel:#1a2125; --ink:#e8eeec; --muted:#93a1a6; --line:#2c373c;
+  --accent:#f2c230; --accent-fill:#f2c230; --field:#27693f; --scene:#0d1215; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--font)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100%}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar h1{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
+.bar .sub{color:var(--muted);font-size:12.5px}
+.bar select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.seg{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent-fill);color:#1b1a12}
+.stage{position:relative;min-height:0;background:var(--scene)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:12px;top:10px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--panel) 82%,transparent);padding:4px 9px;border-radius:6px;pointer-events:none}
+.score{position:absolute;right:12px;top:10px;font:600 13px var(--mono);background:color-mix(in srgb,var(--panel) 82%,transparent);padding:4px 10px;border-radius:6px}
+.err{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.pad{position:absolute;left:12px;bottom:12px;display:none;grid-template-columns:repeat(3,44px);gap:5px}
+.pad button,.kick{height:44px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--panel) 88%,transparent);cursor:pointer;font-size:16px;touch-action:none;user-select:none}
+.kick{position:absolute;right:12px;bottom:12px;display:none;padding:0 18px;font-weight:700;font-size:14px;background:var(--accent-fill);color:#1b1a12;border-color:transparent}
+.drive .pad{display:grid}.drive .kick{display:block}
+.view .score{display:none}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 54% minmax(0,1fr)}
+  .seg{margin-left:0}
+}
+</style>
+<div class="app view" id="app">
+  <header class="bar">
+    <h1>Soccer Robot <small style="font-weight:500;opacity:.6">VJU-BCSE</small></h1>
+    <label class="sub" for="variant">Build</label>
+    <select id="variant" aria-label="Choose a build"></select>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mode-view" aria-pressed="true">Explore</button>
+      <button id="mode-drive" aria-pressed="false">Drive</button>
+    </div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D view of the robot"></canvas>
+    <div class="hint" id="hint">Drag to rotate · scroll to zoom · click a part to see its name</div>
+    <div class="score" id="score">0 : 0</div>
+    <div class="err" id="err"></div>
+    <div class="pad" aria-label="Touch controls">
+      <button data-k="q" aria-label="Rotate left">⟲</button><button data-k="w" aria-label="Forward">↑</button><button data-k="e" aria-label="Rotate right">⟳</button>
+      <button data-k="a" aria-label="Strafe left">←</button><button data-k="s" aria-label="Back">↓</button><button data-k="d" aria-label="Strafe right">→</button>
+    </div>
+    <button class="kick" data-k=" " id="kickbtn">Kick</button>
+  </div>
+
+<style>
+.side{background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-height:0;padding:14px 16px 24px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:760px){.side{border-left:0;border-top:1px solid var(--line)}}
+.side h2{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.side section[hidden]{display:none}
+.row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;accent-color:var(--accent-fill)}
+.val{font:600 12.5px var(--mono);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.sel{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:58px}
+.sel b{display:block;font-weight:600}.sel span{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.grp{border-top:1px solid var(--line);padding:7px 0 3px}
+.grp label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.grp input{accent-color:var(--accent-fill);width:15px;height:15px}
+.grp .n{margin-left:auto;color:var(--muted);font:400 12px var(--mono)}
+.parts{list-style:none;margin:4px 0 4px;padding:0}
+.parts li button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;padding:3px 6px;border-radius:6px;cursor:pointer;text-align:left;font-size:13px}
+.parts li button:hover{background:color-mix(in srgb,var(--accent-fill) 16%,transparent)}
+.parts li button[aria-current="true"]{background:color-mix(in srgb,var(--accent-fill) 34%,transparent)}
+.chip{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.tag{margin-left:auto;font:400 10.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.tag.real{color:var(--ink);border-color:color-mix(in srgb,var(--accent-fill) 70%,var(--line))}
+.note{color:var(--muted);font-size:12.5px;margin:0}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:13px}
+.keys dt{font:600 12px var(--mono);white-space:nowrap}.keys dd{margin:0;color:var(--muted)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
+.wheels{display:grid;gap:7px}
+.wh{display:grid;grid-template-columns:92px 1fr 62px;align-items:center;gap:8px;font-size:12.5px}
+.bartrack{height:8px;border-radius:4px;background:var(--bg);position:relative;border:1px solid var(--line)}
+.bartrack::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.barfill{position:absolute;top:0;bottom:0;background:var(--accent-fill);border-radius:3px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{font:600 14px var(--mono);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-fill);color:#1b1a12;border-color:transparent}
+code{font:400 12px var(--mono)}
+</style>
+  <aside class="side">
+    <section id="p-view">
+      <h2>Exploded view</h2>
+      <div class="row"><input type="range" id="explode" min="0" max="100" value="0" aria-label="Explode amount"><span class="val" id="explode-v">0%</span></div>
+    </section>
+    <section id="p-sel">
+      <h2>Selected part</h2>
+      <div class="sel" id="sel"><b>Nothing selected</b><span>Click a part in the model or in the list.</span></div>
+    </section>
+    <section id="p-parts">
+      <h2>Part groups</h2>
+      <div id="groups"></div>
+      <p class="note" style="margin-top:10px">Every part comes from the team's STEP assembly, in its real assembled position. Meshes are decimated so the page loads fast.</p>
+    </section>
+
+    <section id="p-drive" hidden>
+      <h2>Controls</h2>
+      <dl class="keys">
+        <dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>forward, back</dd>
+        <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>strafe left, right</dd>
+        <dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>spin on the spot</dd>
+        <dt><kbd>Space</kbd></dt><dd>kick (solenoid)</dd>
+        <dt><kbd>R</kbd></dt><dd>dribbler roller on / off</dd>
+      </dl>
+    </section>
+    <section id="p-tele" hidden>
+      <h2>Body velocity</h2>
+      <div class="stat">
+        <div><small>forward (m/s)</small><b id="t-vx">0.00</b></div>
+        <div><small>sideways (m/s)</small><b id="t-vy">0.00</b></div>
+        <div><small>turn (rad/s)</small><b id="t-w">0.00</b></div>
+      </div>
+    </section>
+    <section id="p-wheels" hidden>
+      <h2>Wheel speeds (rpm)</h2>
+      <div class="wheels" id="wheels"></div>
+      <p class="note" style="margin-top:10px" id="formula"></p>
+    </section>
+    <section id="p-opts" hidden>
+      <h2>Options</h2>
+      <div class="btns">
+        <button class="btn" id="b-roller" aria-pressed="true">Dribbler: on</button>
+        <button class="btn" id="b-follow" aria-pressed="false">Follow camera</button>
+        <button class="btn" id="b-reset">Reset</button>
+      </div>
+      <p class="note" style="margin-top:10px">This is a planar kinematic simulation for visualising motion. Forces, wheel slip and contact physics live in the URDF model for PyBullet (see simulation/).</p>
+    </section>
+  </aside>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script src="model_omni.js"></script>
+<script src="model_mecanum.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const MODELS = window.SOCCER_MODELS || {};
+let M = null;
+const $ = id => document.getElementById(id);
+const MM = 0.001;
+if (!Object.keys(MODELS).length) { const e = $('err'); e.style.display = 'grid'; e.textContent = 'Could not load model_*.js. Keep those files in the same folder as index.html.'; throw new Error('no model'); }
+
+// ---------- scene ----------
+const canvas = $('c'), stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 30);
+camera.up.set(0, 0, 1); camera.position.set(0.56, -0.48, 0.42);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0, 0.13); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 0.2; controls.maxDistance = 6;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x54605c, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(0.8, -1.2, 2.2); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.1, far: 6 });
+sun.shadow.bias = -0.0004; scene.add(sun);
+function themeScene() { scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--scene').trim() || '#dfe6e4'); }
+themeScene(); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeScene);
+new MutationObserver(themeScene).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// ---------- pitch ----------
+const FIELD = { L: 2.4, W: 1.6, goal: 0.42, wall: 0.07 };
+const field = new THREE.Group(); scene.add(field);
+{
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 800; const g = cv.getContext('2d');
+  g.fillStyle = '#2f7d4f'; g.fillRect(0, 0, 1200, 800);
+  for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.03)'; g.fillRect(i * 100, 0, 100, 800); }
+  g.strokeStyle = '#f4f6f2'; g.lineWidth = 6; const s = 500;
+  g.strokeRect(20, 20, 1160, 760); g.beginPath(); g.moveTo(600, 20); g.lineTo(600, 780); g.stroke();
+  g.beginPath(); g.arc(600, 400, 0.25 * s, 0, 7); g.stroke();
+  g.strokeRect(20, 400 - 0.35 * s, 0.3 * s, 0.7 * s); g.strokeRect(1180 - 0.3 * s, 400 - 0.35 * s, 0.3 * s, 0.7 * s);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(FIELD.L, FIELD.W), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
+  floor.receiveShadow = true; field.add(floor);
+  const base = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x8b9692, roughness: 1 }));
+  base.position.z = -0.002; base.receiveShadow = true; field.add(base);
+  const wm = new THREE.MeshStandardMaterial({ color: 0x23282b, roughness: 0.8 });
+  const wall = (sx, sy, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, FIELD.wall), wm); m.position.set(x, y, FIELD.wall / 2); m.castShadow = m.receiveShadow = true; field.add(m); };
+  const t = 0.02, hl = FIELD.L / 2, hw = FIELD.W / 2, seg = (FIELD.W - FIELD.goal) / 2;
+  wall(FIELD.L + 2 * t, t, 0, hw + t / 2); wall(FIELD.L + 2 * t, t, 0, -hw - t / 2);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) wall(t, seg, sx * (hl + t / 2), sy * (FIELD.goal / 2 + seg / 2));
+  const gm = [new THREE.MeshStandardMaterial({ color: 0x3b6fb5 }), new THREE.MeshStandardMaterial({ color: 0xc9562c })];
+  [-1, 1].forEach((sx, k) => { const d = 0.12;
+    for (const [w, h, x, y] of [[t, FIELD.goal + 2 * t, sx * (hl + d + t / 2), 0], [d, t, sx * (hl + d / 2), FIELD.goal / 2 + t / 2], [d, t, sx * (hl + d / 2), -FIELD.goal / 2 - t / 2]]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.1), gm[k]); m.position.set(x, y, 0.05); m.castShadow = true; field.add(m); } });
+}
+
+// ---------- robot ----------
+const b64 = (s, T) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
+const robot = new THREE.Group(); scene.add(robot);
+const parts = []; let joints = {};
+function buildRobot() {
+ robot.clear(); parts.length = 0; joints = {};
+ for (const p of M.parts) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(b64(p.v, Float32Array), 3));
+  geo.setIndex(new THREE.BufferAttribute(b64(p.i, p.i32 ? Uint32Array : Uint16Array), 1));
+  const acrylic = p.kind === 'acrylic';
+  const mat = new THREE.MeshStandardMaterial({ color: p.color, flatShading: true, roughness: acrylic ? 0.25 : 0.72, metalness: p.name.includes('motor') ? 0.5 : 0.05,
+    transparent: acrylic, opacity: acrylic ? 0.62 : 1, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = !acrylic; mesh.receiveShadow = true; mesh.scale.setScalar(MM);
+  const node = new THREE.Group(); mesh.userData.part = p;
+  if (p.motion) {
+    node.position.set(...p.motion.origin.map(v => v * MM)); node.rotation.z = p.motion.yaw * Math.PI / 180;
+    const mover = new THREE.Group(); mover.add(mesh); node.add(mover); (joints[p.motion.joint] ||= []).push(mover);
+  } else node.add(mesh);
+  const holder = new THREE.Group(); holder.add(node); robot.add(holder);
+  parts.push({ p, mesh, holder, mat });
+ }
+}
+
+// ---------- ball ----------
+let BR = 0.0275;
+const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshStandardMaterial({ roughness: 0.6, map: (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#f3f1ea'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#23272b';
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(21 + i * 43 + (j % 2) * 21, 21 + j * 43, 11, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
+ball.castShadow = true; scene.add(ball);
+
+// ---------- part-group panel ----------
+let selected = null;
+const gEl = $('groups');
+function buildPanel() {
+ gEl.textContent = ''; selected = null;
+ $('sel').innerHTML = '<b>Nothing selected</b><span>Click a part in the model or in the list.</span>';
+ const groups = [...new Set(M.parts.map(p => p.group))];
+ for (const g of groups) {
+  const mine = parts.filter(x => x.p.group === g);
+  const d = document.createElement('div'); d.className = 'grp';
+  const id = 'g-' + groups.indexOf(g);
+  d.innerHTML = `<label><input type="checkbox" id="${id}" checked>${g}<span class="n">${mine.length}</span></label><ul class="parts"></ul>`;
+  d.querySelector('input').addEventListener('change', e => mine.forEach(x => x.holder.visible = e.target.checked));
+  const ul = d.querySelector('ul');
+  for (const x of mine) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = `<span class="chip" style="background:${x.p.color}"></span><span>${x.p.name}</span>`;
+    b.addEventListener('click', () => select(x)); li.append(b); ul.append(li); x.btn = b;
+  }
+  gEl.append(d);
+ }
+}
+function select(x) {
+  if (selected) { selected.mat.emissive.set(0); selected.btn.removeAttribute('aria-current'); }
+  selected = x === selected ? null : x;
+  const s = $('sel');
+  if (!selected) { s.innerHTML = '<b>Nothing selected</b><span>Click a part in the model or in the list.</span>'; return; }
+  selected.mat.emissive.set(0x5a3d00); selected.btn.setAttribute('aria-current', 'true');
+  const p = selected.p;
+  s.innerHTML = `<b></b><span></span>`; s.firstChild.textContent = p.name;
+  s.lastChild.textContent = 'Group: ' + p.group + (p.motion ? ' · moving part (' + (p.motion.type === 'spin' ? 'rotates' : 'slides') + ')' : '');
+}
+const ray = new THREE.Raycaster(); let down = null;
+canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || mode !== 'view') return;
+  const r = canvas.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+  const hit = ray.intersectObjects(parts.filter(x => x.holder.visible).map(x => x.mesh), false)[0];
+  if (hit) select(parts.find(x => x.mesh === hit.object));
+});
+let explode = 0;
+function applyExplode() { for (const x of parts) x.holder.position.set(...x.p.explode.map(v => v * explode * 0.11)); }
+$('explode').addEventListener('input', e => { explode = e.target.value / 100; $('explode-v').textContent = e.target.value + '%'; applyExplode(); });
+
+// ---------- kinematics ----------
+let rw = 0.03, RPM_MAX = 620, WK = [], HOLD_X = 0.13, BODY_R = 0.116, wRows = [];
+const wEl = $('wheels'), MOUTH = 0.03;
+function setupKinematics() {
+  rw = M.wheel_r * MM; RPM_MAX = M.rpm_max; WK = M.wheels.map(w => w.k);
+  HOLD_X = M.hold_x * MM; BODY_R = M.body_r * MM; BR = M.ball_d / 2 * MM; ball.scale.setScalar(BR);
+  wEl.textContent = '';
+  wRows = M.wheels.map(w => { const d = document.createElement('div'); d.className = 'wh';
+    d.innerHTML = `<span>${w.name}</span><div class="bartrack"><div class="barfill"></div></div><span class="val">0</span>`; wEl.append(d); return d; });
+  $('formula').innerHTML = 'Inverse kinematics of the four ' + (M.drive === 'mecanum' ? 'mecanum' : 'omni (X layout)') + ' wheels: <code>' + M.formula.split(', where')[0] + '</code>, where' + M.formula.split(', where')[1] + '. Above ' + RPM_MAX + ' rpm all four wheels are scaled down together.';
+}
+function wheelRates(vx, vy, w) { return WK.map(k => (k[0] * vx + k[1] * vy + k[2] * w) / rw); }
+const S = { x: -0.5, y: 0, th: 0, vx: 0, vy: 0, w: 0, wheel: [0, 0, 0, 0], roller: 0, rollerOn: true, kick: 0, kickT: 9, bx: 0, by: 0, bvx: 0, bvy: 0, held: false, score: [0, 0], follow: false, auto: null };
+function resetAll(keepScore) { Object.assign(S, { x: -0.5, y: 0, th: 0, vx: 0, vy: 0, w: 0, bx: 0, by: 0, bvx: 0, bvy: 0, held: false, kickT: 9 }); if (!keepScore) S.score = [0, 0]; $('score').textContent = S.score.join(' : '); }
+function resetBall() { Object.assign(S, { bx: 0, by: 0, bvx: 0, bvy: 0, held: false }); }
+const keys = {};
+const VMAX = 0.9, WMAX = 4.0, ACC = 3.2, WACC = 18;
+const toward = (v, t, d) => v < t ? Math.min(t, v + d) : Math.max(t, v - d);
+function step(dt) {
+  const k = c => keys[c] ? 1 : 0;
+  let cx = k('w') + k('arrowup') - k('s') - k('arrowdown'), cy = k('a') + k('arrowleft') - k('d') - k('arrowright'), cw = k('q') - k('e');
+  if (S.auto) [cx, cy, cw] = S.auto;                       // continuous command for scripted driving (each value in [-1, 1])
+  const n = Math.max(1, Math.hypot(cx, cy)); let tvx = cx / n * VMAX, tvy = cy / n * VMAX, tw = cw * WMAX;
+  // saturate at motor speed
+  const lim = Math.max(...wheelRates(tvx, tvy, tw).map(v => Math.abs(v) * 60 / (2 * Math.PI))) / RPM_MAX;
+  if (lim > 1) { tvx /= lim; tvy /= lim; tw /= lim; }
+  S.vx = toward(S.vx, tvx, ACC * dt); S.vy = toward(S.vy, tvy, ACC * dt); S.w = toward(S.w, tw, WACC * dt);
+  const c = Math.cos(S.th), s = Math.sin(S.th);
+  let wvx = c * S.vx - s * S.vy, wvy = s * S.vx + c * S.vy;
+  S.x += wvx * dt; S.y += wvy * dt; S.th += S.w * dt;
+  const hl = FIELD.L / 2 - BODY_R, hw = FIELD.W / 2 - BODY_R;
+  if (Math.abs(S.x) > hl) { S.x = Math.sign(S.x) * hl; } if (Math.abs(S.y) > hw) { S.y = Math.sign(S.y) * hw; }
+  wheelRates(S.vx, S.vy, S.w).forEach((v, i) => S.wheel[i] += v * dt);
+  if (S.rollerOn) S.roller -= 40 * dt;
+  // kicker
+  S.kickT += dt; S.kick = S.kickT < 0.05 ? S.kickT / 0.05 : Math.max(0, 1 - (S.kickT - 0.05) / 0.25);
+  // ball in the robot frame
+  let dx = S.bx - S.x, dy = S.by - S.y, lx = c * dx + s * dy, ly = -s * dx + c * dy;
+  const pocket = Math.abs(ly) < MOUTH && lx > 0;
+  if (S.held) {
+    const lat = Math.abs(S.w) * HOLD_X + Math.abs(S.vy);
+    if (!S.rollerOn || lat > 1.15) S.held = false;
+    else { lx = HOLD_X; ly *= Math.exp(-dt * 12); S.bx = S.x + c * lx - s * ly; S.by = S.y + s * lx + c * ly; S.bvx = wvx - S.w * (S.by - S.y); S.bvy = wvy + S.w * (S.bx - S.x); }
+  }
+  if (keys[' '] && S.kickT > 0.7) { S.kickT = 0;
+    if (pocket && lx < HOLD_X + 0.02) { S.held = false; S.bvx = wvx + c * 2.3; S.bvy = wvy + s * 2.3; S.bx += c * 0.012; S.by += s * 0.012; } }
+  if (!S.held) {
+    const sp = Math.hypot(S.bvx, S.bvy);
+    if (sp > 0) { const ns = Math.max(0, sp - 0.32 * dt); S.bvx *= ns / sp; S.bvy *= ns / sp; }
+    S.bx += S.bvx * dt; S.by += S.bvy * dt;
+    dx = S.bx - S.x; dy = S.by - S.y; lx = c * dx + s * dy; ly = -s * dx + c * dy;
+    // collision with the body (a circle with the dribbler mouth at the front)
+    let nx = 0, ny = 0, pen = 0; const dist = Math.hypot(lx, ly);
+    if (Math.abs(ly) < MOUTH && lx > 0) { if (lx < HOLD_X) { pen = HOLD_X - lx; nx = 1; } }
+    else if (dist < BODY_R + BR) { pen = BODY_R + BR - dist; nx = lx / dist; ny = ly / dist; }
+    if (pen > 0) {
+      const wnx = c * nx - s * ny, wny = s * nx + c * ny;
+      S.bx += wnx * pen; S.by += wny * pen;
+      const rvx = wvx - S.w * (S.by - S.y), rvy = wvy + S.w * (S.bx - S.x);
+      const rel = (S.bvx - rvx) * wnx + (S.bvy - rvy) * wny;
+      if (rel < 0) { const e = nx === 1 && Math.abs(ly) < MOUTH ? 0.05 : 0.35; S.bvx -= (1 + e) * rel * wnx; S.bvy -= (1 + e) * rel * wny; }
+      if (S.rollerOn && nx === 1 && Math.abs(ly) < MOUTH && S.kickT > 0.3) S.held = true;
+    }
+    // walls and goals
+    const bl = FIELD.L / 2 - BR, bw = FIELD.W / 2 - BR;
+    if (Math.abs(S.by) > bw) { S.by = Math.sign(S.by) * bw; S.bvy *= -0.6; }
+    if (Math.abs(S.bx) > bl) {
+      if (Math.abs(S.by) < FIELD.goal / 2 - BR) { if (Math.abs(S.bx) > FIELD.L / 2 + BR) { S.score[S.bx > 0 ? 0 : 1]++; $('score').textContent = S.score.join(' : '); resetBall(); } }
+      else { S.bx = Math.sign(S.bx) * bl; S.bvx *= -0.6; }
+    }
+  }
+}
+const qRoll = new THREE.Quaternion(), ax = new THREE.Vector3();
+function syncScene(dt) {
+  robot.position.set(S.x, S.y, 0); robot.rotation.z = S.th;
+  M.wheels.forEach((w, i) => { for (const m of joints[w.joint]) m.rotation.y = S.wheel[i]; });
+  for (const m of joints.roller) m.rotation.y = S.roller;
+  for (const m of joints.stick) m.position.x = S.kick * 0.025;
+  const sp = Math.hypot(S.bvx, S.bvy);
+  if (sp > 1e-4) { ax.set(-S.bvy / sp, S.bvx / sp, 0); qRoll.setFromAxisAngle(ax, sp * dt / BR); ball.quaternion.premultiply(qRoll); }
+  ball.position.set(S.bx, S.by, BR);
+  if (S.follow && mode === 'drive') { const t = controls.target, ox = S.x - t.x, oy = S.y - t.y; t.x += ox * 0.08; t.y += oy * 0.08; camera.position.x += ox * 0.08; camera.position.y += oy * 0.08; }
+}
+function telemetry() {
+  $('t-vx').textContent = S.vx.toFixed(2); $('t-vy').textContent = S.vy.toFixed(2); $('t-w').textContent = S.w.toFixed(2);
+  wheelRates(S.vx, S.vy, S.w).forEach((v, i) => { const rpm = v * 60 / (2 * Math.PI), f = wRows[i].querySelector('.barfill'), h = Math.min(50, Math.abs(rpm) / RPM_MAX * 50);
+    f.style.left = (rpm < 0 ? 50 - h : 50) + '%'; f.style.width = h + '%'; wRows[i].querySelector('.val').textContent = Math.round(rpm); });
+}
+
+// ---------- modes ----------
+let mode = 'view';
+function setMode(m, fromHash) {
+  mode = m; $('app').className = 'app ' + m;
+  $('mode-view').setAttribute('aria-pressed', m === 'view'); $('mode-drive').setAttribute('aria-pressed', m === 'drive');
+  for (const id of ['p-view', 'p-sel', 'p-parts']) $(id).hidden = m !== 'view';
+  for (const id of ['p-drive', 'p-tele', 'p-wheels', 'p-opts']) $(id).hidden = m !== 'drive';
+  $('hint').textContent = m === 'view' ? 'Drag to rotate · scroll to zoom · click a part to see its name' : 'W A S D to move · Q E to turn · Space to kick';
+  if (m === 'view') { resetAll(true); S.x = 0; S.bx = 0.32; S.by = -0.12; camera.position.set(0.56, -0.48, 0.42); controls.target.set(0, 0, 0.13); applyExplode(); }
+  else { const keep = explode; explode = 0; applyExplode(); explode = keep; resetAll(true); camera.position.set(0, -2.6, 2.3); controls.target.set(0, 0, 0); }
+  if (!fromHash) { try { history.replaceState(null, '', m === 'drive' ? '#drive' : '#cau-tao'); } catch (e) {} }
+}
+$('mode-view').addEventListener('click', () => setMode('view')); $('mode-drive').addEventListener('click', () => setMode('drive'));
+addEventListener('hashchange', () => setMode(location.hash === '#drive' ? 'drive' : 'view', true));
+addEventListener('keydown', e => { if (mode !== 'drive' || e.target.matches('input')) return; const k = e.key.toLowerCase();
+  if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+  if (k === 'r' && !e.repeat) toggleRoller(); keys[k] = true; });
+addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+for (const b of document.querySelectorAll('[data-k]')) { const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; b.setPointerCapture(e.pointerId); });
+  for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => keys[k] = false); }
+function toggleRoller() { S.rollerOn = !S.rollerOn; const b = $('b-roller'); b.setAttribute('aria-pressed', S.rollerOn); b.textContent = 'Dribbler: ' + (S.rollerOn ? 'on' : 'off'); }
+$('b-roller').addEventListener('click', toggleRoller);
+$('b-follow').addEventListener('click', e => { S.follow = !S.follow; e.currentTarget.setAttribute('aria-pressed', S.follow); });
+$('b-reset').addEventListener('click', () => resetAll(false));
+
+// ---------- main loop ----------
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+const DT = 1 / 120; let last = performance.now(), acc = 0, running = true;
+function frame(now) {
+  if (running) requestAnimationFrame(frame);
+  const el = Math.min(0.05, (now - last) / 1000); last = now;
+  if (mode === 'drive') { acc += el; while (acc >= DT) { step(DT); acc -= DT; } telemetry(); }
+  else if (S.rollerOn) { S.roller -= 6 * el; }
+  syncScene(el); controls.update(); renderer.render(scene, camera);
+}
+function loadModel(id) {
+  M = MODELS[id] || Object.values(MODELS)[0];
+  buildRobot(); buildPanel(); setupKinematics(); S.wheel = [0, 0, 0, 0];
+  $('variant').value = M.id; setMode(mode, true);
+  try { localStorage.setItem('soccer-robot-build', M.id); } catch (e) {}
+}
+for (const m of Object.values(MODELS)) { const o = document.createElement('option'); o.value = m.id; o.textContent = m.title; $('variant').append(o); }
+$('variant').addEventListener('change', e => loadModel(e.target.value));
+let startId = null; try { startId = localStorage.getItem('soccer-robot-build'); } catch (e) {}
+mode = location.hash === '#drive' ? 'drive' : 'view';
+loadModel(startId);
+requestAnimationFrame(frame);
+// test hooks: stop the loop and step the simulation by hand
+// spawn another robot (shared meshes, recoloured with tint) for multi-robot scenes
+function spawnRobot(tint) {
+  const g = new THREE.Group(), j = {};
+  for (const x of parts) { const p = x.p, mat = x.mat.clone(); if (tint) mat.color.set(tint(p.color, p));
+    const mesh = new THREE.Mesh(x.mesh.geometry, mat); mesh.castShadow = x.mesh.castShadow; mesh.receiveShadow = true; mesh.scale.setScalar(MM);
+    const node = new THREE.Group();
+    if (p.motion) { node.position.set(...p.motion.origin.map(v => v * MM)); node.rotation.z = p.motion.yaw * Math.PI / 180;
+      const mover = new THREE.Group(); mover.add(mesh); node.add(mover); (j[p.motion.joint] ||= []).push(mover); } else node.add(mesh);
+    g.add(node); }
+  scene.add(g); return { group: g, joints: j };
+}
+window.__sim = { S, keys, step, loadModel, spawnRobot, THREE, scene, robot, ball, renderer, field, sun, parts, get joints() { return joints; }, get model() { return M; }, render() { controls.update(); renderer.render(scene, camera); }, stop() { running = false; }, draw() { syncScene(DT); telemetry(); controls.update(); renderer.render(scene, camera); }, setMode, setExplode(v) { explode = v; applyExplode(); }, camera, controls };
+</script>
+</body>
+</html>

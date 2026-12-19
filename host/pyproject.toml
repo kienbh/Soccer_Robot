@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soccerbot"
+version = "0.1.0"
+description = "Host library for the VJU-BCSE open-source soccer robot (Raspberry Pi / Jetson / PC)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["pyserial>=3.5", "numpy"]
+
+[project.optional-dependencies]
+vision = ["opencv-python"]
+gamepad = ["pygame"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["soccerbot*"]
+
+[tool.setuptools.package-data]
+soccerbot = ["web/*"]
+
+[project.scripts]
+soccerbot-web = "soccerbot.webapp:main"
+soccerbot-teleop = "soccerbot.teleop:main"

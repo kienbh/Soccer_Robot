@@ -1,0 +1,29 @@
+# Secrets - never commit
+_pi_pass.txt
+.env
+*.key
+
+# Large CAD originals (publish as release assets)
+*.STEP
+!hardware/**/*.step
+*.f3d
+*.SLDPRT
+*.SLDASM
+*.rar
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# PlatformIO
+firmware/.pio/
+.vscode/
+
+# Tooling / local
+.claude/
+.DS_Store
+Thumbs.db

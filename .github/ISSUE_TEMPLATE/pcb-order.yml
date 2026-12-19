@@ -1,0 +1,30 @@
+name: PCB order request
+description: Ask the team for an assembled VJU-BCSE control shield (or a robot kit)
+title: "[PCB order] "
+labels: [pcb-order]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest! The maintainer will reply here with price, lead time and payment details.
+        Please do **not** post your phone number or home address in this public issue; we will arrange that privately.
+  - type: dropdown
+    id: item
+    attributes:
+      label: What would you like?
+      options: [Assembled control shield, Bare PCB, Full robot kit (shield + mechanical parts), Not sure yet]
+    validations: { required: true }
+  - type: input
+    id: qty
+    attributes: { label: Quantity, placeholder: "e.g. 3" }
+    validations: { required: true }
+  - type: input
+    id: country
+    attributes: { label: Shipping country / city }
+    validations: { required: true }
+  - type: input
+    id: org
+    attributes: { label: School, club or company (optional) }
+  - type: textarea
+    id: notes
+    attributes: { label: Anything else? }

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Soccer Robot system architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5b52"/></marker>
+  </defs>
+  <rect width="1000" height="560" rx="18" fill="#f7f8f5"/>
+
+  <!-- column labels -->
+  <g font-size="13" font-weight="700" fill="#6b7a70" letter-spacing="1.5">
+    <text x="40" y="44">BRAIN  (choose one)</text>
+    <text x="40" y="240">REAL-TIME CONTROLLER  (choose one)</text>
+    <text x="40" y="418">POWER STAGE  &amp;  ACTUATORS</text>
+  </g>
+
+  <!-- brain -->
+  <rect x="40" y="58" width="600" height="128" rx="14" fill="#fff" stroke="#c9d3cc"/>
+  <g font-size="15" font-weight="700" fill="#14201a">
+    <rect x="58" y="76" width="130" height="34" rx="17" fill="#e8f2ec"/><text x="123" y="98" text-anchor="middle">Raspberry Pi</text>
+    <rect x="198" y="76" width="100" height="34" rx="17" fill="#e8f2ec"/><text x="248" y="98" text-anchor="middle">Jetson</text>
+    <rect x="308" y="76" width="120" height="34" rx="17" fill="#e8f2ec"/><text x="368" y="98" text-anchor="middle">Laptop / PC</text>
+  </g>
+  <text x="58" y="138" font-size="15" fill="#14201a"><tspan font-weight="700">host/soccerbot</tspan> (Python): teleop · ball vision (OpenCV) · behaviours · your AI</text>
+  <text x="58" y="164" font-size="14" fill="#55655b">Robot("/dev/ttyUSB0").drive(vx, vy, w) · dribbler() · kick() · status()</text>
+
+  <!-- camera -->
+  <rect x="680" y="58" width="280" height="128" rx="14" fill="#fff" stroke="#c9d3cc"/>
+  <text x="700" y="92" font-size="15" font-weight="700" fill="#14201a">Sensors on the brain</text>
+  <text x="700" y="120" font-size="14" fill="#55655b">160° camera (CSI / USB)</text>
+  <text x="700" y="144" font-size="14" fill="#55655b">later: IMU, lidar, depth camera</text>
+  <line x1="680" y1="122" x2="644" y2="122" stroke="#4b5b52" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- link -->
+  <line x1="624" y1="188" x2="624" y2="250" stroke="#4b5b52" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="256" y="194" width="352" height="28" rx="8" fill="#14201a"/>
+  <text x="268" y="213" font-size="13" fill="#f7ce20" font-family="ui-monospace, Menlo, Consolas, monospace">UART / USB 115200 · "$V 0.40 0.00 0.10"</text>
+
+  <!-- MCU -->
+  <rect x="40" y="250" width="600" height="140" rx="14" fill="#fff" stroke="#c9d3cc"/>
+  <g font-size="15" font-weight="700" fill="#14201a">
+    <rect x="58" y="268" width="150" height="34" rx="17" fill="#fdf3c4"/><text x="133" y="290" text-anchor="middle">Arduino Uno/Mega</text>
+    <rect x="218" y="268" width="90" height="34" rx="17" fill="#fdf3c4"/><text x="263" y="290" text-anchor="middle">ESP32</text>
+    <rect x="318" y="268" width="250" height="34" rx="17" fill="#fdf3c4"/><text x="443" y="290" text-anchor="middle">STM32 control shield (PCB)</text>
+  </g>
+  <text x="58" y="330" font-size="15" fill="#14201a"><tspan font-weight="700">firmware/</tspan> (PlatformIO): protocol parser · omni / mecanum mixing</text>
+  <text x="58" y="356" font-size="14" fill="#55655b">safety: 300 ms command watchdog · kick pulse limit + cooldown · battery cut-off</text>
+  <text x="58" y="378" font-size="14" fill="#55655b">same code, one board profile per wiring: include/boards/*.h</text>
+
+  <!-- MCU sensors -->
+  <rect x="680" y="250" width="280" height="140" rx="14" fill="#fff" stroke="#c9d3cc"/>
+  <text x="700" y="284" font-size="15" font-weight="700" fill="#14201a">Sensors on the MCU</text>
+  <text x="700" y="312" font-size="14" fill="#55655b">4× ultrasonic (HC-SR04 / SRF05)</text>
+  <text x="700" y="336" font-size="14" fill="#55655b">battery voltage divider</text>
+  <text x="700" y="360" font-size="14" fill="#55655b">later: wheel encoders, ball sensor</text>
+  <line x1="680" y1="320" x2="644" y2="320" stroke="#4b5b52" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="300" y1="392" x2="300" y2="432" stroke="#4b5b52" stroke-width="2.2" marker-end="url(#a)"/>
+  <text x="314" y="418" font-size="13" fill="#55655b">PWM + DIR</text>
+
+  <!-- power stage -->
+  <rect x="40" y="432" width="920" height="96" rx="14" fill="#fff" stroke="#c9d3cc"/>
+  <g font-size="14.5" font-weight="700" fill="#14201a">
+    <rect x="58" y="450" width="300" height="60" rx="10" fill="#eef1f6"/>
+    <text x="72" y="474">Motor drivers</text>
+    <text x="72" y="496" font-weight="400" font-size="12" fill="#55655b">L298N · TB6612 · DRV8833 · A4950 · BTS7960</text>
+    <rect x="372" y="450" width="190" height="60" rx="10" fill="#eef1f6"/>
+    <text x="386" y="474">4× wheel motor</text>
+    <text x="386" y="496" font-weight="400" font-size="13" fill="#55655b">JGA25-370 12 V, omni</text>
+    <rect x="576" y="450" width="170" height="60" rx="10" fill="#eef1f6"/>
+    <text x="590" y="474">Dribbler roller</text>
+    <text x="590" y="496" font-weight="400" font-size="13" fill="#55655b">motor + S2M belt</text>
+    <rect x="760" y="450" width="184" height="60" rx="10" fill="#eef1f6"/>
+    <text x="774" y="474">Kicker solenoid</text>
+    <text x="774" y="496" font-weight="400" font-size="13" fill="#55655b">MOSFET + flyback diode</text>
+  </g>
+  <text x="40" y="550" font-size="12.5" fill="#6b7a70">3S Li-ion 11.1 V → motors; buck 5 V → Pi; 3.3 V → MCU. The simulator (web + PyBullet) speaks the same drive(vx, vy, w) model.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Omni X wheel layout, top view</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14201a"/></marker></defs>
+<rect width="520" height="460" rx="16" fill="#f7f8f5"/>
+<circle cx="230" cy="240" r="150" fill="#f7ce20" fill-opacity=".35" stroke="#b89412" stroke-width="2"/>
+<rect x="185" y="88" width="90" height="34" fill="#f7f8f5" stroke="none"/>
+<circle cx="230" cy="84" r="27" fill="#fff" stroke="#14201a" stroke-width="2"/>
+<text x="230" y="88" text-anchor="middle" font-size="12" fill="#14201a">ball</text>
+<rect x="182" y="112" width="96" height="12" rx="6" fill="#d9a37a" stroke="#8a5a36"/>
+<text x="230" y="148" text-anchor="middle" font-size="12" fill="#55655b">dribbler</text>
+<line x1="230" y1="240" x2="230" y2="170" stroke="#14201a" stroke-width="2.5" marker-end="url(#k)"/>
+<text x="238" y="180" font-size="15" font-weight="700">x</text>
+<line x1="230" y1="240" x2="160" y2="240" stroke="#14201a" stroke-width="2.5" marker-end="url(#k)"/>
+<text x="156" y="232" font-size="15" font-weight="700">y</text>
+<path d="M 258 248 A 30 30 0 1 1 250 218" fill="none" stroke="#14201a" stroke-width="2" marker-end="url(#k)"/>
+<text x="266" y="268" font-size="15" font-weight="700">ω</text>
+<g transform="translate(143.0,153.0) rotate(-45)"><rect x="-22" y="-9" width="44" height="18" rx="5" fill="#2b2f2d"/><rect x="-16" y="-9" width="4" height="18" fill="#7d8780"/><rect x="-6" y="-9" width="4" height="18" fill="#7d8780"/><rect x="4" y="-9" width="4" height="18" fill="#7d8780"/><rect x="14" y="-9" width="4" height="18" fill="#7d8780"/></g>
+<line x1="143.0" y1="153.0" x2="109.1" y2="187.0" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+<text x="110.1" y="125.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">FL 45°</text>
+<g transform="translate(317.0,153.0) rotate(45)"><rect x="-22" y="-9" width="44" height="18" rx="5" fill="#2b2f2d"/><rect x="-16" y="-9" width="4" height="18" fill="#7d8780"/><rect x="-6" y="-9" width="4" height="18" fill="#7d8780"/><rect x="4" y="-9" width="4" height="18" fill="#7d8780"/><rect x="14" y="-9" width="4" height="18" fill="#7d8780"/></g>
+<line x1="317.0" y1="153.0" x2="283.0" y2="119.1" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+<text x="349.9" y="125.1" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">FR -45°</text>
+<g transform="translate(143.0,327.0) rotate(-135)"><rect x="-22" y="-9" width="44" height="18" rx="5" fill="#2b2f2d"/><rect x="-16" y="-9" width="4" height="18" fill="#7d8780"/><rect x="-6" y="-9" width="4" height="18" fill="#7d8780"/><rect x="4" y="-9" width="4" height="18" fill="#7d8780"/><rect x="14" y="-9" width="4" height="18" fill="#7d8780"/></g>
+<line x1="143.0" y1="327.0" x2="177.0" y2="360.9" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+<text x="110.1" y="364.9" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">RL 135°</text>
+<g transform="translate(317.0,327.0) rotate(135)"><rect x="-22" y="-9" width="44" height="18" rx="5" fill="#2b2f2d"/><rect x="-16" y="-9" width="4" height="18" fill="#7d8780"/><rect x="-6" y="-9" width="4" height="18" fill="#7d8780"/><rect x="4" y="-9" width="4" height="18" fill="#7d8780"/><rect x="14" y="-9" width="4" height="18" fill="#7d8780"/></g>
+<line x1="317.0" y1="327.0" x2="350.9" y2="293.0" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+<text x="349.9" y="364.9" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">RR -135°</text>
+<line x1="230" y1="240" x2="317.0" y2="153.0" stroke="#55655b" stroke-dasharray="4 4"/>
+<text x="270" y="206" font-size="13" fill="#55655b">R ≈ 101 mm</text>
+<text x="398" y="120" font-size="13" fill="#c0392b" font-weight="700">→ positive</text>
+<text x="398" y="138" font-size="13" fill="#c0392b" font-weight="700">   wheel direction</text>
+<text x="398" y="170" font-size="12.5" fill="#55655b">top view,</text><text x="398" y="186" font-size="12.5" fill="#55655b">front (x) is up</text>
+<text x="20" y="442" font-size="13" fill="#14201a" font-family="ui-monospace,Consolas,monospace">wheel_i = −sin(Aᵢ)·vx + cos(Aᵢ)·vy + R·ω</text>
+</svg>

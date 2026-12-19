@@ -1,0 +1,16 @@
+from,to,function,quantity,signal,part_and_rating,status
+Battery 3S Li-ion,Fuse + main switch,Main power,1,11.1 V nominal / 12.6 V full,10 A fuse,documented
+Main switch,Motor drivers VM,Motor power,3,11.1 V,L298N / TB6612 / A4950,documented
+Main switch,Buck converter,Computer power,1,11.1 V -> 5 V,5 V 3 A (Pi 4) / 5 A (Pi 5),documented
+Buck converter,Raspberry Pi / Jetson,Computer power,1,5 V,,documented
+Battery,Voltage divider,Battery sense,1,47k / 4.7k (divide by 11),to MCU ADC,documented
+Gamepad,Brain,Operator input,1,USB or Bluetooth,,documented
+Brain,MCU,Command link,1,UART or USB 115200 8N1,3.3 V logic on Pi GPIO,documented
+MCU,Wheel driver channels,Wheel control,4,IN1/IN2/EN or DIR/PWM,see board profile,documented
+Wheel driver channels,JGA25-370 wheel motors,Wheel drive,4,motor leads,12 V gearmotor,documented
+MCU,Dribbler driver channel,Roller control,1,IN1/IN2/EN or DIR/PWM,see board profile,documented
+Dribbler driver channel,Dribbler motor,Roller drive,1,motor leads,12 V gearmotor + S2M belt,documented
+MCU,Kicker MOSFET gate,Kick pulse,1,digital pulse 30-60 ms,logic-level MOSFET + 10k pull-down,documented
+Kicker MOSFET,Solenoid,Ball kick,1,12 V switched,push solenoid + flyback diode,documented
+MCU,Ultrasonic sensors,Obstacle distance,4,TRIG/ECHO (level-shifted on 3.3 V boards),HC-SR04 / SRF05,documented
+Camera,Brain,Vision,1,CSI or USB,160 deg wide-angle,documented

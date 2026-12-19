@@ -1,0 +1,9 @@
+* text=auto
+*.stl binary
+*.step binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.dxf text eol=crlf

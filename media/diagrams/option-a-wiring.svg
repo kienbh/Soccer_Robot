@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Module build wiring: Raspberry Pi or Jetson, Arduino Uno, three L298N drivers</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5b52"/></marker></defs>
+<rect width="1000" height="560" rx="18" fill="#f7f8f5"/>
+<rect x="40" y="40" width="220" height="70" rx="12" fill="#e8f2ec" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="150.0" y="74.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">Raspberry Pi / Jetson</text>
+<text x="150.0" y="91.0" text-anchor="middle" font-size="12" fill="#55655b">teleop · web app · vision</text>
+<rect x="40" y="170" width="220" height="70" rx="12" fill="#fdf3c4" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="150.0" y="204.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">Arduino Uno</text>
+<text x="150.0" y="221.0" text-anchor="middle" font-size="12" fill="#55655b">firmware env uno</text>
+<line x1="150" y1="110" x2="150" y2="168" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<text x="158" y="145" font-size="12" fill="#55655b">USB  (or TX/RX + divider)</text>
+<rect x="330" y="270" width="200" height="62" rx="12" fill="#eef1f6" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="430.0" y="300.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">L298N #1</text>
+<text x="430.0" y="317.0" text-anchor="middle" font-size="12" fill="#55655b">wheels FL + FR</text>
+<rect x="330" y="360" width="200" height="62" rx="12" fill="#eef1f6" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="430.0" y="390.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">L298N #2</text>
+<text x="430.0" y="407.0" text-anchor="middle" font-size="12" fill="#55655b">wheels RL + RR</text>
+<rect x="330" y="450" width="200" height="62" rx="12" fill="#eef1f6" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="430.0" y="480.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">L298N #3</text>
+<text x="430.0" y="497.0" text-anchor="middle" font-size="12" fill="#55655b">dribbler + solenoid</text>
+<path d="M 260 205 L 300 205 L 300 480 L 328 480" fill="none" stroke="#4b5b52" stroke-width="2"/>
+<line x1="300" y1="300" x2="328" y2="300" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<line x1="300" y1="390" x2="328" y2="390" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<line x1="300" y1="480" x2="328" y2="480" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<text x="290" y="300" text-anchor="end" font-size="12" fill="#55655b">IN1/IN2 + EN (PWM)</text><text x="290" y="316" text-anchor="end" font-size="12" fill="#55655b">per channel</text>
+<rect x="600" y="270" width="150" height="28" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="675.0" y="289.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">motor FL</text>
+<rect x="600" y="304" width="150" height="28" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="675.0" y="323.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">motor FR</text>
+<line x1="530" y1="292" x2="598" y2="284" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<line x1="530" y1="308" x2="598" y2="318" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<rect x="600" y="360" width="150" height="28" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="675.0" y="379.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">motor RL</text>
+<rect x="600" y="394" width="150" height="28" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="675.0" y="413.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">motor RR</text>
+<line x1="530" y1="382" x2="598" y2="374" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<line x1="530" y1="398" x2="598" y2="408" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<rect x="600" y="450" width="150" height="28" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="675.0" y="469.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">dribbler motor</text>
+<rect x="600" y="484" width="150" height="28" rx="12" fill="#fde8e4" stroke="#e5533d" stroke-width="1.5"/>
+<text x="675.0" y="503.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">kicker solenoid</text>
+<line x1="530" y1="472" x2="598" y2="464" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<line x1="530" y1="488" x2="598" y2="498" stroke="#4b5b52" stroke-width="2"  marker-end="url(#a)"/>
+<rect x="780" y="40" width="180" height="70" rx="12" fill="#fde8e4" stroke="#e5533d" stroke-width="1.5"/>
+<text x="870.0" y="74.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">3S Li-ion 11.1 V</text>
+<text x="870.0" y="91.0" text-anchor="middle" font-size="12" fill="#55655b">fuse 10 A + switch</text>
+<rect x="780" y="170" width="180" height="70" rx="12" fill="#fff" stroke="#c9d3cc" stroke-width="1.5"/>
+<text x="870.0" y="204.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14201a">Buck 12 V → 5 V</text>
+<text x="870.0" y="221.0" text-anchor="middle" font-size="12" fill="#55655b">3 A (Pi 4) / 5 A (Pi 5)</text>
+<line x1="870" y1="110" x2="870" y2="168" stroke="#e5533d" stroke-width="2"  marker-end="url(#a)"/>
+<path d="M 960 75 L 980 75 L 980 540 L 430 540 L 430 513" fill="none" stroke="#e5533d" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="640" y="532" font-size="12" fill="#c0392b" font-weight="700">+12 V to every L298N "12V" terminal</text>
+<path d="M 780 205 L 700 205 L 700 75 L 262 75" fill="none" stroke="#e5533d" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="68" font-size="12" fill="#c0392b">5 V to the computer (its own buck)</text>
+<text x="40" y="276" font-size="12.5" fill="#14201a" font-weight="700">All GND together</text>
+<text x="40" y="420" font-size="12.5" fill="#55655b">Jumpers: remove ENA/ENB</text><text x="40" y="438" font-size="12.5" fill="#55655b">on #1, #2 and #3-A;</text>
+<text x="40" y="456" font-size="12.5" fill="#55655b">keep ENB on #3-B,</text><text x="40" y="474" font-size="12.5" fill="#55655b">IN4 of #3 to GND.</text>
+</svg>

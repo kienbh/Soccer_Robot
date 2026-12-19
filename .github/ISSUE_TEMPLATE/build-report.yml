@@ -1,0 +1,22 @@
+name: Build report
+description: You built a Soccer Robot – tell us how it went
+labels: [build-report]
+body:
+  - type: dropdown
+    id: recipe
+    attributes:
+      label: Recipe
+      options: [Starter (Arduino + L298N), Maker (ESP32 + TB6612 + Pi), Competition (STM32 shield), Custom]
+    validations: { required: true }
+  - type: input
+    id: brain
+    attributes: { label: Brain, placeholder: "Raspberry Pi 5 / Jetson Orin Nano / laptop / none" }
+  - type: textarea
+    id: changes
+    attributes: { label: What did you change or substitute? }
+  - type: textarea
+    id: hard
+    attributes: { label: What was hard or unclear in the docs? }
+  - type: textarea
+    id: photos
+    attributes: { label: Photos or video, description: "Drag images here. Only photos you may share." }

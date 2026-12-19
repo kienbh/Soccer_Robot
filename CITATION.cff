@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this platform in teaching or research, please cite it."
+title: "Soccer Robot: an open-source RoboCup-style soccer robot platform"
+authors:
+  - name: "VJU-BCSE Soccer Robot Team, Vietnam Japan University"
+  - family-names: "Bui"
+    given-names: "Huy Kien"
+    affiliation: "Vietnam Japan University, Vietnam National University, Hanoi"
+license: MIT
+repository-code: "https://github.com/kienbh/Soccer_Robot"
+keywords: [robotics, robocup, soccer robot, omni wheel, education, open hardware, stm32, esp32, arduino, raspberry pi]

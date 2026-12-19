@@ -1,0 +1,226 @@
+[
+ {
+  "file": "plate-1-base",
+  "description": "Tier-1 base plate (motors, battery)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   221.0,
+   3.0
+  ],
+  "thickness_mm": 3.0,
+  "outline_mm": [
+   230.0,
+   221.0
+  ]
+ },
+ {
+  "file": "motor-mount",
+  "description": "Drive motor mount",
+  "process": "print",
+  "quantity": 4,
+  "size_mm": [
+   32.5,
+   33.0,
+   26.5
+  ]
+ },
+ {
+  "file": "wheel-coupler",
+  "description": "Motor shaft to wheel coupler",
+  "process": "print",
+  "quantity": 4,
+  "size_mm": [
+   9.0,
+   9.0,
+   22.5
+  ]
+ },
+ {
+  "file": "shell-tier-1-cover",
+  "description": "Tier-1 shell cover",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   71.0,
+   202.4,
+   60.0
+  ]
+ },
+ {
+  "file": "plate-2-middle",
+  "description": "Tier-2 plate (electronics)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   230.0,
+   3.0
+  ],
+  "thickness_mm": 3.0,
+  "outline_mm": [
+   230.0,
+   230.0
+  ]
+ },
+ {
+  "file": "shell-tier-1-cover-2",
+  "description": "Tier-1 shell cover",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   122.0,
+   21.4,
+   60.0
+  ]
+ },
+ {
+  "file": "shell-tier-1-cover-3",
+  "description": "Tier-1 shell cover",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   71.0,
+   202.4,
+   60.0
+  ]
+ },
+ {
+  "file": "dribbler-roller",
+  "description": "Dribbler roller",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   92.8,
+   27.3,
+   27.3
+  ]
+ },
+ {
+  "file": "dribbler-frame",
+  "description": "Dribbler frame (roller + motor mount)",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   126.0,
+   27.0,
+   105.0
+  ]
+ },
+ {
+  "file": "dribbler-motor-clamp",
+  "description": "Dribbler motor clamp",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   54.5,
+   27.8,
+   25.0
+  ]
+ },
+ {
+  "file": "kicker-plate",
+  "description": "Kicker plate on the solenoid plunger",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   70.9,
+   69.7,
+   28.0
+  ]
+ },
+ {
+  "file": "shell-tier-2",
+  "description": "Tier-2 shell ring",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   230.0,
+   40.0
+  ]
+ },
+ {
+  "file": "plate-3-top",
+  "description": "Tier-3 plate (computer, camera)",
+  "process": "laser",
+  "quantity": 1,
+  "size_mm": [
+   230.0,
+   230.0,
+   3.0
+  ],
+  "thickness_mm": 3.0,
+  "outline_mm": [
+   230.0,
+   230.0
+  ]
+ },
+ {
+  "file": "camera-bracket",
+  "description": "Camera bracket",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   24.7,
+   65.6,
+   37.0
+  ]
+ },
+ {
+  "file": "camera-mast",
+  "description": "Camera mast",
+  "process": "print",
+  "quantity": 2,
+  "size_mm": [
+   22.0,
+   20.0,
+   152.0
+  ]
+ },
+ {
+  "file": "camera-mast-2",
+  "description": "Camera mast",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   200.0,
+   20.0,
+   20.0
+  ]
+ },
+ {
+  "file": "top-cap",
+  "description": "Top cap / head shell",
+  "process": "print",
+  "quantity": 1,
+  "size_mm": [
+   230.4,
+   236.8,
+   71.3
+  ]
+ },
+ {
+  "file": "eye-bezel",
+  "description": "Eye display bezel",
+  "process": "print",
+  "quantity": 2,
+  "size_mm": [
+   38.0,
+   46.0,
+   4.0
+  ]
+ },
+ {
+  "file": "eye-cover",
+  "description": "Eye display cover",
+  "process": "print",
+  "quantity": 2,
+  "size_mm": [
+   56.0,
+   6.0,
+   40.0
+  ]
+ }
+]

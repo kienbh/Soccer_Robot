@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Soccer Robot · Controller</title>
+<style>
+:root{--bg:#0b1610;--panel:#122219;--line:#24402f;--text:#e8f0ea;--muted:#8fa999;--yel:#f7ce20;--red:#e5533d;--grn:#3ccf7a;--blue:#4aa3ff}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:500 14px/1.3 Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.2px}.brand small{font-weight:600;color:var(--yel);margin-left:6px;font-size:11px;letter-spacing:1px}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--muted)}
+.chip b{color:var(--text);font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}.dot.ok{background:var(--grn);box-shadow:0 0 8px var(--grn)}
+.spacer{flex:1}
+.speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}
+.speed input{width:120px;accent-color:var(--yel)}
+main{display:grid;grid-template-columns:minmax(180px,1fr) minmax(300px,1.7fr) minmax(250px,1.15fr);align-items:center;gap:10px;padding:10px 18px 16px;min-height:0}
+.stick{position:relative;width:min(38vh,230px);aspect-ratio:1;border-radius:50%;margin:auto;
+  background:radial-gradient(circle at 50% 50%,#16301f 0 58%,#10241a 59% 100%);border:2px solid var(--line);box-shadow:inset 0 0 40px #0006}
+.stick::before,.stick::after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:1px;background:var(--line)}
+.stick::after{left:12%;right:12%;top:50%;bottom:auto;width:auto;height:1px}
+.stick.h::before{display:none}
+.knob{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;z-index:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3 0,#0000 45%),var(--yel);box-shadow:0 6px 18px #0008,inset 0 -4px 0 #0003;transition:transform .08s}
+.stick.active .knob{transition:none}
+.label{position:absolute;left:0;right:0;bottom:-26px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.center{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cam{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050a07;border:1.5px solid var(--line);box-shadow:0 10px 30px #0008}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .nocam{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.cam .live{position:absolute;left:10px;top:9px;padding:3px 8px;border-radius:6px;background:#000a;color:#ff5d4a;font-weight:800;font-size:11px;letter-spacing:1px}
+.cam .ball{position:absolute;right:10px;top:9px;padding:3px 8px;border-radius:6px;background:#000a;color:var(--yel);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cam .cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:1.5px solid #fff6;border-radius:50%}
+svg.bot{position:absolute;left:8px;bottom:8px;width:20%;max-width:120px;height:auto;background:#0b1610cc;border-radius:50%}
+.wheels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.w{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:11px;color:var(--muted);text-align:center}
+.w i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;position:relative;overflow:hidden}
+.w i span{position:absolute;top:0;bottom:0;left:50%;background:var(--yel)}
+.right{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.btns{display:grid;gap:14px;justify-items:center}
+button{font:inherit;color:inherit;border:none;cursor:pointer}
+.kick{width:min(19vh,108px);aspect-ratio:1;border-radius:50%;background:var(--yel);color:#1b1a12;font-weight:900;font-size:20px;letter-spacing:1px;
+  box-shadow:0 8px 0 #b38f0b,0 14px 24px #0009}
+.kick:active,.kick.on{transform:translateY(6px);box-shadow:0 2px 0 #b38f0b,0 6px 14px #0009}
+.kick.cool{filter:grayscale(.7) brightness(.7)}
+.pill{min-width:98px;padding:11px 12px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);font-weight:800;font-size:13px;letter-spacing:.6px}
+.pill[aria-pressed="true"]{background:#1d3a28;border-color:var(--grn);color:var(--grn)}
+.stop{background:var(--red);border-color:var(--red);color:#fff}
+.hint{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);color:#5f7a69;font-size:11.5px;white-space:nowrap}
+@media (max-height:450px){.hint{display:none}}
+@media (orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:auto auto auto;}.center{order:-1}main{overflow:auto;touch-action:pan-y}.stick{width:min(62vw,240px)}.right{grid-template-columns:1fr 1fr}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Soccer Robot<small>VJU-BCSE</small></div>
+    <div class="chip"><span class="dot" id="dot"></span><span id="conn">connecting…</span></div>
+    <div class="chip">🔋 <b id="bat">–</b></div>
+    <div class="chip">board <b id="board">–</b></div>
+    <div class="chip" id="padchip" hidden>🎮 <b>gamepad</b></div>
+    <div class="spacer"></div>
+    <label class="speed">speed <input type="range" id="speed" min="10" max="100" value="60"><b id="speedv">60%</b></label>
+  </header>
+  <main>
+    <div class="stick" id="move" aria-label="Move joystick"><div class="knob"></div><div class="label">move</div></div>
+
+    <div class="center">
+      <div class="cam">
+        <img id="cam" alt="Live camera of the robot" hidden>
+        <div class="nocam" id="nocam">no camera stream<br>start the server with --camera 0</div>
+        <div class="live" id="live" hidden>● LIVE</div><div class="ball" id="ballinfo" hidden></div><div class="cross"></div>
+      <svg class="bot" viewBox="-120 -120 240 240" aria-label="Robot state">
+        <circle r="88" fill="#16301f" stroke="#2f5a40" stroke-width="3"/>
+        <rect x="-30" y="-96" width="60" height="16" rx="6" fill="#0b1610"/>
+        <rect x="-26" y="-86" width="52" height="8" rx="4" fill="#d9a37a" id="roller"/>
+        <circle cx="0" cy="-104" r="13" fill="#fff" stroke="#0b1610" stroke-width="2"/>
+        <g id="sonar" fill="none" stroke="#4aa3ff" stroke-width="3" stroke-linecap="round"></g>
+        <g id="wheelsvg"></g>
+        <line id="vel" x1="0" y1="0" x2="0" y2="0" stroke="#f7ce20" stroke-width="7" stroke-linecap="round"/>
+        <path id="rot" d="" fill="none" stroke="#f7ce20" stroke-width="5" stroke-linecap="round"/>
+        <circle r="6" fill="#f7ce20"/>
+      </svg>
+      </div>
+      <div class="wheels" id="wheels"></div>
+    </div>
+
+    <div class="right">
+      <div class="stick h" id="turn" aria-label="Turn joystick"><div class="knob"></div><div class="label">turn</div></div>
+      <div class="btns">
+        <button class="kick" id="kick">KICK</button>
+        <button class="pill" id="drib" aria-pressed="false">DRIBBLER</button>
+        <button class="pill stop" id="stop">STOP</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="hint">keys: W A S D move · Q E turn · Space kick · R dribbler · Esc stop · or connect a gamepad</div>
+<script>
+const $ = id => document.getElementById(id);
+const st = { vx: 0, vy: 0, w: 0, drib: false, kick: false, speed: 0.6 };
+const keys = {};
+
+// ---- virtual joysticks (pointer events, multi-touch) ----
+function joystick(el, horizontalOnly, onMove) {
+  const knob = el.querySelector('.knob'); let id = null;
+  const set = (x, y) => { knob.style.transform = `translate(${x * 95}%, ${-y * 95}%)`; onMove(x, y); };
+  const at = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = -((e.clientY - r.top) / r.height * 2 - 1);
+    if (horizontalOnly) y = 0; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } set(x, y); };
+  el.addEventListener('pointerdown', e => { id = e.pointerId; el.setPointerCapture(id); el.classList.add('active'); at(e); });
+  el.addEventListener('pointermove', e => { if (e.pointerId === id) at(e); });
+  const end = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('active'); set(0, 0); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+let touchMove = [0, 0], touchTurn = 0;
+joystick($('move'), false, (x, y) => { touchMove = [x, y]; });
+joystick($('turn'), true, x => { touchTurn = x; });
+
+// ---- buttons and keys ----
+const kick = () => { st.kick = true; $('kick').classList.add('on'); setTimeout(() => $('kick').classList.remove('on'), 120); };
+const toggleDrib = () => { st.drib = !st.drib; $('drib').setAttribute('aria-pressed', st.drib); };
+const stopAll = () => { st.drib = false; $('drib').setAttribute('aria-pressed', false); fetch('/api/stop', { method: 'POST', body: '{}' }).catch(() => {}); };
+$('kick').addEventListener('pointerdown', kick);
+$('drib').addEventListener('click', toggleDrib);
+$('stop').addEventListener('click', stopAll);
+$('speed').addEventListener('input', e => { st.speed = e.target.value / 100; $('speedv').textContent = e.target.value + '%'; });
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.repeat) return; keys[k] = true;
+  if (k === ' ') { kick(); e.preventDefault(); } if (k === 'r') toggleDrib(); if (k === 'escape') stopAll(); });
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+// ---- physical gamepad (USB or Bluetooth) through the Gamepad API ----
+const dz = v => Math.abs(v) < 0.15 ? 0 : (v - Math.sign(v) * 0.15) / 0.85;
+let padPrev = [];
+function readPad() {
+  const p = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(Boolean);
+  $('padchip').hidden = !p; if (!p) return null;
+  const b = i => p.buttons[i] && p.buttons[i].pressed, edge = i => b(i) && !padPrev[i];
+  if (edge(0) || edge(5)) kick(); if (edge(1)) toggleDrib(); if (edge(9)) stopAll();
+  padPrev = p.buttons.map(x => x.pressed);
+  return { vx: -dz(p.axes[1] || 0), vy: -dz(p.axes[0] || 0), w: -dz(p.axes[2] || 0) };
+}
+
+// ---- send loop: 20 Hz while anything is active, plus a final zero ----
+let idleSent = 0;
+function tick() {
+  const kb = { vx: (keys.w ? 1 : 0) - (keys.s ? 1 : 0), vy: (keys.a ? 1 : 0) - (keys.d ? 1 : 0), w: (keys.q ? 1 : 0) - (keys.e ? 1 : 0) };
+  const pad = readPad() || { vx: 0, vy: 0, w: 0 };
+  const pick = (a, b, c) => Math.abs(a) > Math.abs(b) ? (Math.abs(a) > Math.abs(c) ? a : c) : (Math.abs(b) > Math.abs(c) ? b : c);
+  st.vx = pick(touchMove[1], kb.vx, pad.vx); st.vy = pick(-touchMove[0], kb.vy, pad.vy); st.w = pick(-touchTurn, kb.w, pad.w);
+  draw();
+  const active = st.vx || st.vy || st.w || st.kick || st.drib;
+  if (active || idleSent < 3) {
+    idleSent = active ? 0 : idleSent + 1;
+    const body = JSON.stringify({ vx: st.vx, vy: st.vy, w: st.w, dribbler: st.drib ? 1 : 0, kick: st.kick, speed: st.speed });
+    st.kick = false;
+    fetch('/api/cmd', { method: 'POST', body }).catch(() => {});
+  }
+}
+setInterval(tick, 50);
+
+// ---- robot picture ----
+const WA = [45, -45, 135, -135], WN = ['FL', 'FR', 'RL', 'RR'];
+$('wheels').innerHTML = WN.map(n => `<div class="w">${n}<i><span></span></i></div>`).join('');
+$('wheelsvg').innerHTML = WA.map(a => { const r = a * Math.PI / 180, x = -Math.sin(r) * 70, y = -Math.cos(r) * 70;
+  return `<rect x="-15" y="-6" width="30" height="12" rx="3" fill="#2b2f2d" transform="translate(${x} ${y}) rotate(${-a})"/>`; }).join('');
+let wheelDuty = [0, 0, 0, 0];
+function draw() {
+  const s = st.speed;
+  $('vel').setAttribute('x2', -st.vy * 70 * s); $('vel').setAttribute('y2', -st.vx * 70 * s);
+  const w = st.w * s;
+  if (Math.abs(w) > 0.02) { const a = Math.min(Math.abs(w), 1) * 2.4, d = w > 0 ? -1 : 1, r = 40;
+    const x1 = r * Math.sin(0), y1 = -r, x2 = r * Math.sin(d * a), y2 = -r * Math.cos(a);
+    $('rot').setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${a > Math.PI ? 1 : 0} ${d > 0 ? 1 : 0} ${x2} ${y2}`); }
+  else $('rot').setAttribute('d', '');
+  $('roller').setAttribute('fill', st.drib ? '#f7ce20' : '#d9a37a');
+  document.querySelectorAll('.w span').forEach((el, i) => { const v = wheelDuty[i] || 0;
+    el.style.left = (v >= 0 ? 50 : 50 + v * 50) + '%'; el.style.width = Math.abs(v) * 50 + '%'; });
+}
+
+// ---- status poll ----
+async function poll() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    $('dot').classList.toggle('ok', !!s.connected); $('conn').textContent = s.connected ? 'connected' : 'robot not answering';
+    $('board').textContent = s.board || '–';
+    if (s.camera && $('cam').hidden) { $('cam').src = '/stream.mjpg'; $('cam').hidden = false; $('nocam').hidden = true; $('live').hidden = false; }
+    $('ballinfo').hidden = !s.ball; if (s.ball) $('ballinfo').textContent = `ball ${s.ball.x >= 0 ? '→' : '←'} ${Math.abs(s.ball.x).toFixed(2)} · size ${(s.ball.r * 100).toFixed(0)}%`;
+    if (s.battery_v) $('bat').textContent = s.battery_v.toFixed(1) + ' V' + (s.battery_low ? ' LOW' : '');
+    wheelDuty = s.wheels || wheelDuty; $('kick').classList.toggle('cool', s.kick_ready === false);
+    const son = s.sonar_cm || [];
+    $('sonar').innerHTML = son.map((cm, i) => { if (!cm || cm > 100) return ''; const a = [0, 90, 180, 270][i] * Math.PI / 180, r = 96 + cm * 0.15;
+      return `<path d="M ${-Math.sin(a - .35) * r} ${-Math.cos(a - .35) * r} A ${r} ${r} 0 0 0 ${-Math.sin(a + .35) * r} ${-Math.cos(a + .35) * r}" opacity="${1 - cm / 110}"/>`; }).join('');
+  } catch (e) { $('dot').classList.remove('ok'); $('conn').textContent = 'server offline'; }
+}
+setInterval(poll, 500); poll();
+</script>
+</body>
+</html>

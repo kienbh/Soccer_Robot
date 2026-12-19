@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!-- Sinh bởi build_from_step.py từ Robot Frame Assembly 3.STEP. Khối lượng và quán tính là ước lượng. -->
+<robot name="vju_bcse_soccer_robot">
+  <material name="yellow"><color rgba="0.95 0.76 0.19 1"/></material>
+  <material name="dark"><color rgba="0.12 0.12 0.14 1"/></material>
+  <material name="wood"><color rgba="0.79 0.64 0.42 1"/></material>
+  <material name="orange"><color rgba="0.85 0.54 0.17 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="0 0 0.09"/><mass value="1.1"/><inertia ixx="0.0075" iyy="0.0075" izz="0.0073" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/chassis.stl"/></geometry><material name="yellow"/></visual>
+    <collision><origin xyz="-0.012 0 0.118"/><geometry><cylinder radius="0.100" length="0.196"/></geometry></collision>
+    <collision><origin xyz="0.11197 0.052 0.06081"/><geometry><box size="0.03 0.016 0.04"/></geometry></collision>
+    <collision><origin xyz="0.11197 -0.052 0.06081"/><geometry><box size="0.03 0.016 0.04"/></geometry></collision>
+  </link>
+  <link name="wheel1">
+    <inertial><mass value="0.04"/><inertia ixx="1.5e-5" iyy="2.5e-5" izz="1.5e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/wheel.stl"/></geometry><material name="dark"/></visual>
+  </link>
+  <joint name="wheel1_joint" type="continuous"><parent link="base_link"/><child link="wheel1"/><origin xyz="0.07025 0.07258 0.02980" rpy="0 0 -0.75850"/><axis xyz="0 1 0"/></joint>
+  <link name="traction1">
+    <inertial><mass value="0.02"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><sphere radius="0.02980"/></geometry></collision>
+  </link>
+  <joint name="traction1_joint" type="continuous"><parent link="base_link"/><child link="traction1"/><origin xyz="0.07025 0.07258 0.02980" rpy="0 0 -0.75850"/><axis xyz="0 1 0"/></joint>
+  <link name="wheel2">
+    <inertial><mass value="0.04"/><inertia ixx="1.5e-5" iyy="2.5e-5" izz="1.5e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/wheel.stl"/></geometry><material name="dark"/></visual>
+  </link>
+  <joint name="wheel2_joint" type="continuous"><parent link="base_link"/><child link="wheel2"/><origin xyz="0.07258 -0.07025 0.02980" rpy="0 0 -2.32930"/><axis xyz="0 1 0"/></joint>
+  <link name="traction2">
+    <inertial><mass value="0.02"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><sphere radius="0.02980"/></geometry></collision>
+  </link>
+  <joint name="traction2_joint" type="continuous"><parent link="base_link"/><child link="traction2"/><origin xyz="0.07258 -0.07025 0.02980" rpy="0 0 -2.32930"/><axis xyz="0 1 0"/></joint>
+  <link name="wheel3">
+    <inertial><mass value="0.04"/><inertia ixx="1.5e-5" iyy="2.5e-5" izz="1.5e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/wheel.stl"/></geometry><material name="dark"/></visual>
+  </link>
+  <joint name="wheel3_joint" type="continuous"><parent link="base_link"/><child link="wheel3"/><origin xyz="-0.07258 0.07025 0.02980" rpy="0 0 0.81229"/><axis xyz="0 1 0"/></joint>
+  <link name="traction3">
+    <inertial><mass value="0.02"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><sphere radius="0.02980"/></geometry></collision>
+  </link>
+  <joint name="traction3_joint" type="continuous"><parent link="base_link"/><child link="traction3"/><origin xyz="-0.07258 0.07025 0.02980" rpy="0 0 0.81229"/><axis xyz="0 1 0"/></joint>
+  <link name="wheel4">
+    <inertial><mass value="0.04"/><inertia ixx="1.5e-5" iyy="2.5e-5" izz="1.5e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/wheel.stl"/></geometry><material name="dark"/></visual>
+  </link>
+  <joint name="wheel4_joint" type="continuous"><parent link="base_link"/><child link="wheel4"/><origin xyz="-0.07025 -0.07258 0.02980" rpy="0 0 -3.90010"/><axis xyz="0 1 0"/></joint>
+  <link name="traction4">
+    <inertial><mass value="0.02"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><sphere radius="0.02980"/></geometry></collision>
+  </link>
+  <joint name="traction4_joint" type="continuous"><parent link="base_link"/><child link="traction4"/><origin xyz="-0.07025 -0.07258 0.02980" rpy="0 0 -3.90010"/><axis xyz="0 1 0"/></joint>
+  <link name="roller">
+    <inertial><mass value="0.02"/><inertia ixx="1e-5" iyy="2e-6" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/roller.stl"/></geometry><material name="wood"/></visual>
+    <collision><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.01149" length="0.085"/></geometry></collision>
+  </link>
+  <joint name="roller_joint" type="continuous"><parent link="base_link"/><child link="roller"/><origin xyz="0.11197 0 0.06081"/><axis xyz="0 1 0"/></joint>
+  <link name="stick">
+    <inertial><mass value="0.03"/><inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><mesh filename="meshes/kicker.stl"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="-0.005 0 0"/><geometry><box size="0.01 0.07 0.026"/></geometry></collision>
+  </link>
+  <joint name="stick_joint" type="prismatic"><parent link="base_link"/><child link="stick"/><origin xyz="0.11317 0.00180 0.02982"/><axis xyz="1 0 0"/>
+    <limit lower="0" upper="0.03" effort="40" velocity="4"/></joint>
+</robot>
